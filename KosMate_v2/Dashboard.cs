@@ -323,7 +323,10 @@ namespace KosMate_v2
         {
             Program.Pindah(new FormLogin());
         }
-    
-    
+
+        private void btnLaporan_Click(object sender, EventArgs e)
+        {
+            LoadUserControl(new UserControlLaporanKeuangan(), btnLaporan);
+        }
     }
 }

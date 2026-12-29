@@ -48,6 +48,7 @@
             this.pnlSidebar = new Guna.UI2.WinForms.Guna2Panel();
             this.btnKeluar = new Guna.UI2.WinForms.Guna2Button();
             this.btnPembayaran = new Guna.UI2.WinForms.Guna2Button();
+            this.btnLaporan = new Guna.UI2.WinForms.Guna2Button();
             this.btnPenghuni = new Guna.UI2.WinForms.Guna2Button();
             this.btnTagihan = new Guna.UI2.WinForms.Guna2Button();
             this.btnKamar = new Guna.UI2.WinForms.Guna2Button();
@@ -128,6 +129,7 @@
             // 
             this.pnlSidebar.Controls.Add(this.btnKeluar);
             this.pnlSidebar.Controls.Add(this.btnPembayaran);
+            this.pnlSidebar.Controls.Add(this.btnLaporan);
             this.pnlSidebar.Controls.Add(this.btnPenghuni);
             this.pnlSidebar.Controls.Add(this.btnTagihan);
             this.pnlSidebar.Controls.Add(this.btnKamar);
@@ -189,6 +191,34 @@
             this.btnPembayaran.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.btnPembayaran.TextOffset = new System.Drawing.Point(10, 0);
             this.btnPembayaran.UseTransparentBackground = true;
+            // 
+            // btnLaporan
+            // 
+            this.btnLaporan.BackColor = System.Drawing.Color.Transparent;
+            this.btnLaporan.BorderRadius = 10;
+            this.btnLaporan.ButtonMode = Guna.UI2.WinForms.Enums.ButtonMode.RadioButton;
+            this.btnLaporan.CheckedState.FillColor = System.Drawing.Color.Teal;
+            this.btnLaporan.CheckedState.ForeColor = System.Drawing.Color.White;
+            this.btnLaporan.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnLaporan.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnLaporan.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnLaporan.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnLaporan.FillColor = System.Drawing.Color.Transparent;
+            this.btnLaporan.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.btnLaporan.ForeColor = System.Drawing.Color.Gainsboro;
+            this.btnLaporan.HoverState.FillColor = System.Drawing.Color.SlateGray;
+            this.btnLaporan.HoverState.ForeColor = System.Drawing.Color.White;
+            this.btnLaporan.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            this.btnLaporan.ImageOffset = new System.Drawing.Point(14, 0);
+            this.btnLaporan.Location = new System.Drawing.Point(12, 360);
+            this.btnLaporan.Name = "btnLaporan";
+            this.btnLaporan.Size = new System.Drawing.Size(196, 44);
+            this.btnLaporan.TabIndex = 8;
+            this.btnLaporan.Text = "Laporan Keuangan";
+            this.btnLaporan.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            this.btnLaporan.TextOffset = new System.Drawing.Point(10, 0);
+            this.btnLaporan.UseTransparentBackground = true;
+            this.btnLaporan.Click += new System.EventHandler(this.btnLaporan_Click);
             // 
             // btnPenghuni
             // 
@@ -981,6 +1011,7 @@
         private Guna.UI2.WinForms.Guna2Panel pnlLogo;
         private Guna.UI2.WinForms.Guna2Button btnDashboard;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblLogo;
+        private Guna.UI2.WinForms.Guna2Button btnLaporan;
         private Guna.UI2.WinForms.Guna2Button btnPembayaran;
         private Guna.UI2.WinForms.Guna2Button btnPenghuni;
         private Guna.UI2.WinForms.Guna2Button btnTagihan;
