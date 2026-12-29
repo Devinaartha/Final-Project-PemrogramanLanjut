@@ -1,0 +1,163 @@
+﻿using Guna.UI2.WinForms;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Data.SqlClient;
+using System.Data.SQLite;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using System.Text.RegularExpressions;
+
+namespace KosMate_v2
+{
+    public partial class FormTambahKamar : Form
+    {
+        private readonly int? _idKamarEdit;
+
+        public FormTambahKamar(int? idKamarEdit = null)
+        {
+            InitializeComponent();
+            _idKamarEdit = idKamarEdit;
+
+            if (txtNomor != null)
+                txtNomor.KeyPress += txtNomor_KeyPress;
+        }
+
+        private void FormTambahKamar_Load(object sender, EventArgs e)
+        {
+            if (Koneksi.ModeDesain) return;
+
+            if (_idKamarEdit.HasValue)
+            {
+                MuatDataKamar(_idKamarEdit.Value);
+            }
+            else
+            {
+                if (rbKosong != null) rbKosong.Checked = true;
+                if (rbTerisi != null) rbTerisi.Checked = false;
+            }
+        }
+
+        private void MuatDataKamar(int idKamar)
+        {
+            try
+            {
+                DataRow row = Koneksi.Temukan(
+                    "SELECT no_kamar, tipe_kamar, harga_per_bulan, status_kamar FROM tb_kamar WHERE id_kamar = @id;",
+                    Koneksi.P("@id", idKamar));
+
+                if (row == null) return;
+
+                if (txtNomor != null) txtNomor.Text = row["no_kamar"]?.ToString() ?? string.Empty;
+                if (txtTipe != null) txtTipe.Text = row["tipe_kamar"]?.ToString() ?? string.Empty;
+                if (txtHarga != null) txtHarga.Text = row["harga_per_bulan"]?.ToString() ?? string.Empty;
+
+                string status = row["status_kamar"]?.ToString() ?? "Kosong";
+                bool isTerisi = status.Equals("Terisi", StringComparison.OrdinalIgnoreCase);
+
+                if (rbTerisi != null) rbTerisi.Checked = isTerisi;
+                if (rbKosong != null) rbKosong.Checked = !isTerisi;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Gagal memuat data kamar: " + ex.Message, "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        
+        }
+
+        private void btnSimpan_Click(object sender, EventArgs e)
+        {
+            string nomor = txtNomor != null ? txtNomor.Text.Trim() : string.Empty;
+            string tipe = txtTipe != null ? txtTipe.Text.Trim() : string.Empty;
+            string hargaText = txtHarga != null ? txtHarga.Text.Trim() : string.Empty;
+            string status = (rbTerisi != null && rbTerisi.Checked) ? "Terisi" : "Kosong";
+
+            if (string.IsNullOrWhiteSpace(nomor) || !decimal.TryParse(hargaText, out decimal harga))
+            {
+                MessageBox.Show("Nomor kamar dan harga bulanan wajib diisi dengan benar.", "Validasi",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (!System.Text.RegularExpressions.Regex.IsMatch(nomor, @"^[A-Z0-9]+$"))
+            {
+                MessageBox.Show(
+                    "Nomor kamar hanya boleh berisi huruf dan angka (tanpa spasi atau simbol seperti /, :, ;).",
+                    "Validasi",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+                txtNomor?.Focus();
+                return;
+            }
+
+            try
+            {
+                if (_idKamarEdit.HasValue)
+                {
+                    string sqlUpdate = @"
+                        UPDATE tb_kamar
+                        SET no_kamar = @nomor,
+                            tipe_kamar = @tipe,
+                            harga_per_bulan = @harga,
+                            status_kamar = @status
+                        WHERE id_kamar = @id;";
+
+                    Koneksi.Jalankan(sqlUpdate,
+                        Koneksi.P("@nomor", nomor),
+                        Koneksi.P("@tipe", tipe),
+                        Koneksi.P("@harga", harga),
+                        Koneksi.P("@status", status),
+                        Koneksi.P("@id", _idKamarEdit.Value));
+
+                    // Koneksi.SinkronStatusKamar(_idKamarEdit.Value);
+                }
+                else
+                {
+                    string sqlInsert = @"
+                        INSERT INTO tb_kamar (no_kamar, tipe_kamar, harga_per_bulan, status_kamar)
+                        VALUES (@nomor, @tipe, @harga, @status);";
+
+                    Koneksi.Jalankan(sqlInsert,
+                        Koneksi.P("@nomor", nomor),
+                        Koneksi.P("@tipe", tipe),
+                        Koneksi.P("@harga", harga),
+                        Koneksi.P("@status", status));
+                }
+
+                DialogResult = DialogResult.OK;
+                Close();
+            }
+            catch (SQLiteException ex)
+            {
+                MessageBox.Show("Gagal menyimpan data kamar: " + ex.Message, "Error SQLite",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void btnBatal_Click(object sender, EventArgs e)
+        {
+            DialogResult = DialogResult.Cancel;
+            Close();
+        }
+
+        private void txtHarga_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar))
+                e.Handled = true;
+        }
+
+        private void txtNomor_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            // Izinkan hanya huruf, angka, dan tombol kontrol (seperti Backspace)
+            if (!char.IsLetterOrDigit(e.KeyChar) && !char.IsControl(e.KeyChar))
+            {
+                e.Handled = true;
+            }
+        }
+    }
+}

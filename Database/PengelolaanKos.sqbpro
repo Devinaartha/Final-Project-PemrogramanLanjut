@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="PengelolaanKos.db" readonly="0" foreign_keys="1" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="1000" synchronous="2"/><attached/><window><main_tabs open="structure browser pragmas query" current="1"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="100"/><column_width id="3" width="3227"/><column_width id="4" width="0"/><expanded_item id="0" parent="1"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><table title="tb_tagihan" custom_title="0" dock_id="1" table="4,10:maintb_tagihan"/><dock_state state="000000ff00000000fd00000001000000020000043c000002e6fc0100000001fb000000160064006f0063006b00420072006f007700730065003101000000000000043c0000011800ffffff000002580000000000000004000000040000000800000008fc00000000"/><default_encoding codec=""/><browse_table_settings><table schema="main" name="sqlite_sequence" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="165"/><column index="2" value="77"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="tb_kamar" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="61"/><column index="2" value="64"/><column index="3" value="72"/><column index="4" value="103"/><column index="5" value="148"/><column index="6" value="85"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="tb_pembayaran" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="94"/><column index="2" value="80"/><column index="3" value="69"/><column index="4" value="85"/><column index="5" value="88"/><column index="6" value="91"/><column index="7" value="118"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="tb_penghuni" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="78"/><column index="2" value="63"/><column index="3" value="117"/><column index="4" value="101"/><column index="5" value="132"/><column index="6" value="85"/><column index="7" value="85"/><column index="8" value="101"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="tb_tagihan" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="68"/><column index="2" value="80"/><column index="3" value="88"/><column index="4" value="96"/><column index="5" value="93"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table></browse_table_settings></tab_browse><tab_sql><sql name="SQL 1*">PRAGMA foreign_keys = ON;
+
+
+INSERT OR IGNORE INTO tb_kamar (id_kamar, no_kamar, tipe_kamar, harga_per_bulan, fasilitas, status_kamar) VALUES
+(1, 'A01', 'Standar', 850000, 'Kasur, Lemari, Kipas', 'Terisi'),
+(2, 'A02', 'Standar', 850000, 'Kasur, Lemari, Kipas', 'Terisi'),
+(3, 'A03', 'Standar', 850000, 'Kasur, Lemari', 'Kosong'),
+(4, 'B01', 'VIP', 1250000, 'AC, KM Dalam, WiFi', 'Terisi'),
+(5, 'B02', 'VIP', 1250000, 'AC, KM Dalam, WiFi', 'Kosong');
+
+INSERT OR IGNORE INTO tb_penghuni (id_penghuni, id_kamar, nama_penghuni, no_hp, nik, tgl_masuk, tgl_keluar, status_penghuni) VALUES
+(1, 1, 'Raka Pratama', '081234567001', '3404010101010001', '2026-07-01', NULL, 'Aktif'),
+(2, 2, 'Nadia Putri', '081234567002', '3404010101010002', '2026-08-10', NULL, 'Aktif'),
+(3, 4, 'Dimas Saputra', '081234567003', '3404010101010003', '2026-09-05', NULL, 'Aktif'),
+(4, NULL, 'Salsa Maharani', '081234567004', '3404010101010004', '2026-06-01', '2026-08-31', 'Keluar');
+
+INSERT OR IGNORE INTO tb_tagihan (id_tagihan, id_penghuni, bulan_tagihan, jumlah_tagihan, status_tagihan) VALUES
+(1, 1, '2026-07', 850000, 'Lunas'),
+(2, 4, '2026-08', 850000, 'Lunas'),
+(3, 2, '2026-09', 850000, 'Lunas'),
+(4, 3, '2026-10', 1250000, 'Lunas'),
+(5, 1, '2026-11', 850000, 'Lunas'),
+(6, 1, '2026-12', 850000, 'Lunas'),
+(7, 2, '2026-12', 850000, 'Sebagian'),
+(8, 3, '2026-12', 1250000, 'Belum Lunas');
+
+INSERT OR IGNORE INTO tb_pembayaran (id_pembayaran, id_penghuni, id_tagihan, tgl_bayar, bulan_dibayar, nominal_bayar, status_pembayaran) VALUES
+(1, 1, 1, '2026-07-05', '2026-07', 850000, 'Lunas'),
+(2, 4, 2, '2026-08-05', '2026-08', 850000, 'Lunas'),
+(3, 2, 3, '2026-09-07', '2026-09', 850000, 'Lunas'),
+(4, 3, 4, '2026-10-06', '2026-10', 1250000, 'Lunas'),
+(5, 1, 5, '2026-11-05', '2026-11', 850000, 'Lunas'),
+(6, 1, 6, '2026-12-04', '2026-12', 850000, 'Lunas'),
+(7, 2, 7, '2026-12-10', '2026-12', 400000, 'Sebagian');</sql><current_tab id="0"/></tab_sql></sqlb_project>
