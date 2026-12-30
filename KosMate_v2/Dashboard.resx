@@ -199,7 +199,7 @@
   <data name="btnPenghuni.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
-        DQAACw0B7QfALAAAA7NJREFUeF7t2m+ITXkcx3HMYoQmZEM8QPuAyMbkz7Zb9gGKNLVSu2I0KckD608t
+        DAAACwwBP0AiyAAAA7NJREFUeF7t2m+ITXkcx3HMYoQmZEM8QPuAyMbkz7Zb9gGKNLVSu2I0KckD608t
         ps22WbtWnihqEymi8GSWB8LuaqIQD5QHRra0K1FqG7F2R3jrq++t08fce+45955zZ6bfq27z4HzP9/f7
         nTu/3/n+zrn9+gVBEARBEARBEPQgwFDgC2Ab8CPwNTAP6K+xfQrQAOwFXtC9+8BXffJCAJOBuzriIk4B
         9Zqj1wLGAA91lDGOa56aAQYAy4DTwF9AF/AYuAJsAUboOVHAeR1dmVo0V+6AKcAN7Zl4AqzUcw3wuQZH
@@ -231,7 +231,7 @@
   <data name="btnKamar.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
-        DQAACw0B7QfALAAAATtJREFUaEPtkkFKA0EUBeNC0ZsZPI8uRRfmZJ5CXEVvkIWbQEnDRJq/0DehYkjo
+        DAAACwwBP0AiyAAAATtJREFUaEPtkkFKA0EUBeNC0ZsZPI8uRRfmZJ5CXEVvkIWbQEnDRJq/0DehYkjo
         Ws5vqn7PzGIxGAzOH+AGeAbegS2Ho7lb46k16x57MS3/Wkv/QGte131mM735Y/FY95nN9El33AOX9YxF
         cwMPXe+tnplN+eev6tymNbrets5n08mos0OhNlVZiNpUZSFqU5WFqE1VFqI2VVmI2lRlIWpTlYWoTVUW
         ojZVWYjaVGUhalOVhahNVRaiNlVZB3AHfAIfwLLMvKYq65gW37Eusx/653uhyjrO4QLL6RJr4LbMvKYq
@@ -242,7 +242,7 @@
   <data name="btnDashboard.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
-        DQAACw0B7QfALAAAAaBJREFUaEPtmE1OAzEMRrsBwYH5WSE4G5yCcpRKRolC5BjX843zjdRF3tLOczKT
+        DAAACwwBP0AiyAAAAaBJREFUaEPtmE1OAzEMRrsBwYH5WSE4G5yCcpRKRolC5BjX843zjdRF3tLOczKT
         po7mdFosFoubRUQeReRDRH5E5CIxJV/GvRfvyFoQbcIvWxmkeA9H1IJpb2uGtyNqwbQt/ONJRO7sGE3J
         i8izcr5VjlYLxvxO723eo4xTzkXFabVglCw2F+F5Xgwh61Wysud5MYSsV2Fuu4rtWkjWq5iD97L1EG3x
         r8rRh7gzWjFZr9KayAz6b7QzzhKT9SqTzefTNLLOOEtM1uuURZQ3KSJnsP2XcWX80Dn1IB3fIuvRyS4k
@@ -268,6 +268,6 @@
     <value>17, 17</value>
   </metadata>
   <metadata name="$this.TrayHeight" type="System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>86</value>
+    <value>25</value>
   </metadata>
 </root>

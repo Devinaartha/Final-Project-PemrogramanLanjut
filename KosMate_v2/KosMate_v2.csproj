@@ -95,6 +95,7 @@
     <Compile Include="BuatAkun.Designer.cs">
       <DependentUpon>BuatAkun.cs</DependentUpon>
     </Compile>
+    <Compile Include="CetakLaporan.cs" />
     <Compile Include="Dashboard.cs">
       <SubType>Form</SubType>
     </Compile>

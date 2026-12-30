@@ -92,19 +92,32 @@ namespace KosMate_v2
                 return "Rp " + nilai.ToString("N0", Indonesia);
             }
 
-            private void btnCetak_Click(object sender, EventArgs e)
+            // Mengambil angka saja dari teks seperti "Rp 1.250.000" -> 1250000
+            private static decimal Angka(object nilai)
             {
-                if (dgvLaporan.Rows.Count == 0)
-                {
-                    MessageBox.Show("Tidak ada data untuk dicetak.", "Laporan");
-                    return;
-                }
-                barisCetak = 0;
-                docLaporan.BeginPrint -= MulaiCetak;
-                docLaporan.BeginPrint += MulaiCetak;
-                dlgPreview.ShowDialog(this);
+                if (nilai == null) return 0;
+                string digit = new string(nilai.ToString().Where(char.IsDigit).ToArray());
+                return digit == "" ? 0 : decimal.Parse(digit);
             }
 
+            private void btnCetak_Click(object sender, EventArgs e)
+            {
+                List<BarisLaporan> data = new List<BarisLaporan>();
+
+                foreach (DataGridViewRow baris in dgvLaporan.Rows)
+                {
+                    if (baris.IsNewRow) continue; // lewati baris kosong di bawah tabel
+
+                    data.Add(new BarisLaporan
+                    {
+                        Bulan = baris.Cells[0].Value == null ? "" : baris.Cells[0].Value.ToString(),
+                        Tagihan = Angka(baris.Cells[1].Value),
+                        Dibayar = Angka(baris.Cells[2].Value)
+                    });
+                }
+
+                new LaporanCetak(data, "Oktober - November 2026").TampilkanPreview(this.FindForm());
+            }
             private void MulaiCetak(object sender, PrintEventArgs e)
             {
                 barisCetak = 0;
