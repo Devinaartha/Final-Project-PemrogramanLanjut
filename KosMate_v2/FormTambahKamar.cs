@@ -17,6 +17,7 @@ namespace KosMate_v2
     public partial class FormTambahKamar : Form
     {
         private readonly int? _idKamarEdit;
+        private Guna2ComboBox cmbTipe;
 
         public FormTambahKamar(int? idKamarEdit = null)
         {
@@ -24,7 +25,34 @@ namespace KosMate_v2
             _idKamarEdit = idKamarEdit;
 
             if (txtNomor != null)
+            {
+                txtNomor.MaxLength = 4;
                 txtNomor.KeyPress += txtNomor_KeyPress;
+            }
+
+            BuatDropdownTipe();
+        }
+
+        // Dropdown tipe kamar, menggantikan textbox tipe di posisi yang sama
+        private void BuatDropdownTipe()
+        {
+            cmbTipe = new Guna2ComboBox
+            {
+                Location = txtTipe.Location,
+                Width = txtTipe.Width,
+                ItemHeight = txtTipe.Height - 6,
+                BorderRadius = txtTipe.BorderRadius,
+                BorderColor = txtTipe.BorderColor,
+                FillColor = txtTipe.FillColor,
+                ForeColor = Color.White,
+                Font = txtTipe.Font,
+                TabIndex = txtTipe.TabIndex
+            };
+            cmbTipe.Items.AddRange(new object[] { "Standar", "VIP", "VVIP" });
+
+            txtTipe.Visible = false;
+            txtTipe.Parent.Controls.Add(cmbTipe);
+            cmbTipe.BringToFront();
         }
 
         private void FormTambahKamar_Load(object sender, EventArgs e)
@@ -53,7 +81,7 @@ namespace KosMate_v2
                 if (row == null) return;
 
                 if (txtNomor != null) txtNomor.Text = row["no_kamar"]?.ToString() ?? string.Empty;
-                if (txtTipe != null) txtTipe.Text = row["tipe_kamar"]?.ToString() ?? string.Empty;
+                cmbTipe.SelectedIndex = cmbTipe.FindStringExact(row["tipe_kamar"]?.ToString() ?? string.Empty);
                 if (txtHarga != null) txtHarga.Text = row["harga_per_bulan"]?.ToString() ?? string.Empty;
 
                 string status = row["status_kamar"]?.ToString() ?? "Kosong";
@@ -67,13 +95,13 @@ namespace KosMate_v2
                 MessageBox.Show("Gagal memuat data kamar: " + ex.Message, "Error",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-        
+
         }
 
         private void btnSimpan_Click(object sender, EventArgs e)
         {
             string nomor = txtNomor != null ? txtNomor.Text.Trim() : string.Empty;
-            string tipe = txtTipe != null ? txtTipe.Text.Trim() : string.Empty;
+            string tipe = cmbTipe.SelectedItem?.ToString() ?? string.Empty;
             string hargaText = txtHarga != null ? txtHarga.Text.Trim() : string.Empty;
             string status = (rbTerisi != null && rbTerisi.Checked) ? "Terisi" : "Kosong";
 
@@ -84,14 +112,22 @@ namespace KosMate_v2
                 return;
             }
 
-            if (!System.Text.RegularExpressions.Regex.IsMatch(nomor, @"^[A-Z0-9]+$"))
+            if (!Regex.IsMatch(nomor, @"^[A-Z]-(0[1-9]|10)$"))
             {
                 MessageBox.Show(
-                    "Nomor kamar hanya boleh berisi huruf dan angka (tanpa spasi atau simbol seperti /, :, ;).",
+                    "Nomor kamar harus seperti A-01 sampai Z-10.",
                     "Validasi",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning);
                 txtNomor?.Focus();
+                return;
+            }
+
+            if (tipe.Length == 0)
+            {
+                MessageBox.Show("Pilih tipe kamar: Standar, VIP, atau VVIP.", "Validasi",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                cmbTipe.Focus();
                 return;
             }
 
@@ -153,11 +189,15 @@ namespace KosMate_v2
 
         private void txtNomor_KeyPress(object sender, KeyPressEventArgs e)
         {
-            // Izinkan hanya huruf, angka, dan tombol kontrol (seperti Backspace)
-            if (!char.IsLetterOrDigit(e.KeyChar) && !char.IsControl(e.KeyChar))
-            {
-                e.Handled = true;
-            }
+            if (char.IsControl(e.KeyChar)) return; // Backspace, Ctrl+C, dll.
+
+            // Huruf kecil otomatis jadi besar; hanya A-Z, 0-9, dan tanda -
+            e.KeyChar = char.ToUpper(e.KeyChar);
+            bool boleh = (e.KeyChar >= 'A' && e.KeyChar <= 'Z')
+                      || (e.KeyChar >= '0' && e.KeyChar <= '9')
+                      || e.KeyChar == '-';
+
+            if (!boleh) e.Handled = true;
         }
     }
 }

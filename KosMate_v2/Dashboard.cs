@@ -14,9 +14,9 @@ namespace KosMate_v2
 {
     public partial class Dashboard : Form
     {
-        private readonly Color _normalForeColor = Color.Gainsboro;
-        private readonly Color _activeFillColor = Color.Teal;
-        private readonly Color _activeForeColor = Color.White;
+        private readonly Color _normalForeColor = Color.FromArgb(205, 230, 245);
+        private readonly Color _activeFillColor = Color.FromArgb(14, 165, 233);
+        private readonly Color _activeForeColor = Color.FromArgb(8, 47, 73);
 
         public Dashboard()
         {
@@ -190,11 +190,11 @@ namespace KosMate_v2
             IsiChartDoughnut(chartKamar, "Status Kamar",
                 new List<string> { "Kosong", "Terisi" },
                 new List<double> { kamarKosong, kamarTerisi },
-                new List<Color> { Color.FromArgb(52, 152, 219), Color.FromArgb(46, 204, 113) });
+                new List<Color> { Color.FromArgb(14, 165, 233), Color.FromArgb(22, 163, 74) });
             IsiChartDoughnut(chartTagihan, "Status Tagihan",
                 new List<string> { "Belum Lunas", "Lunas" },
                 new List<double> { tagihanBelumLunas, tagihanLunas },
-                new List<Color> { Color.FromArgb(231, 76, 60), Color.FromArgb(46, 204, 113) });
+                new List<Color> { Color.FromArgb(220, 38, 38), Color.FromArgb(22, 163, 74) });
         }
 
         private object SkalarAman(SQLiteConnection conn, string sql, params SQLiteParameter[] prms)
@@ -217,21 +217,21 @@ namespace KosMate_v2
 
             ChartArea area = new ChartArea("AreaPendapatan");
             area.BackColor = Color.Transparent;
-            area.AxisX.LabelStyle.ForeColor = Color.White;
-            area.AxisY.LabelStyle.ForeColor = Color.White;
-            area.AxisX.LineColor = Color.FromArgb(80, 255, 255, 255);
-            area.AxisY.LineColor = Color.FromArgb(80, 255, 255, 255);
+            area.AxisX.LabelStyle.ForeColor = Color.FromArgb(71, 85, 105);
+            area.AxisY.LabelStyle.ForeColor = Color.FromArgb(71, 85, 105);
+            area.AxisX.LineColor = Color.FromArgb(220, 229, 238);
+            area.AxisY.LineColor = Color.FromArgb(220, 229, 238);
             area.AxisX.MajorGrid.Enabled = false;
-            area.AxisY.MajorGrid.LineColor = Color.FromArgb(40, 255, 255, 255);
+            area.AxisY.MajorGrid.LineColor = Color.FromArgb(220, 229, 238);
             area.AxisY.LabelStyle.Format = "N0";
             chart.ChartAreas.Add(area);
 
             Series s = new Series("Pendapatan")
             {
                 ChartType = SeriesChartType.Column,
-                Color = Color.FromArgb(0, 180, 160),
+                Color = Color.FromArgb(14, 165, 233),
                 IsValueShownAsLabel = true,
-                LabelForeColor = Color.White,
+                LabelForeColor = Color.FromArgb(15, 23, 42),
                 LabelFormat = "N0"
             };
 
@@ -257,7 +257,7 @@ namespace KosMate_v2
             Legend legend = new Legend("Legend" + seriesName)
             {
                 BackColor = Color.Transparent,
-                ForeColor = Color.White,
+                ForeColor = Color.FromArgb(71, 85, 105),
                 Docking = Docking.Bottom,
                 Alignment = StringAlignment.Center
             };
@@ -289,34 +289,21 @@ namespace KosMate_v2
 
         private void dgvTerbaru_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
         {
-            if (e.RowIndex < 0 || e.ColumnIndex < 0)
-                return;
+            if (e.RowIndex < 0 || e.Value == null) return;
+            if (dgvTerbaru.Columns[e.ColumnIndex].Name != "colStatus") return;
 
-            var grid = sender as DataGridView;
-            if (grid == null)
-                return;
+            string status = e.Value.ToString();
+            Color back = Color.White;
+            Color fore = Color.FromArgb(15, 23, 42);
 
-            string colName = grid.Columns[e.ColumnIndex].Name;
+            if (status == "Lunas") { back = Color.FromArgb(220, 252, 231); fore = Color.FromArgb(22, 101, 52); }
+            else if (status == "Cicil" || status == "Sebagian") { back = Color.FromArgb(254, 243, 199); fore = Color.FromArgb(146, 64, 14); }
+            else if (status == "Belum bayar" || status == "Belum Lunas") { back = Color.FromArgb(254, 226, 226); fore = Color.FromArgb(153, 27, 27); }
 
-            if ((colName == "colNominal" || colName == "Nominal") &&
-                e.Value != null && e.Value != DBNull.Value &&
-                decimal.TryParse(e.Value.ToString(), out decimal nominal))
-            {
-                e.Value = Koneksi.Rupiah(nominal);
-                e.FormattingApplied = true;
-            }
-
-            if ((colName == "colStatus" || colName == "Status") &&
-                e.Value != null && e.Value != DBNull.Value)
-            {
-                string status = e.Value.ToString().Trim();
-                if (status.Equals("Lunas", StringComparison.OrdinalIgnoreCase))
-                    e.CellStyle.ForeColor = Color.MediumSeaGreen;
-                else if (status.Equals("Sebagian", StringComparison.OrdinalIgnoreCase))
-                    e.CellStyle.ForeColor = Color.Goldenrod;
-                else if (status.Equals("Belum Lunas", StringComparison.OrdinalIgnoreCase))
-                    e.CellStyle.ForeColor = Color.IndianRed;
-            }
+            e.CellStyle.BackColor = back;
+            e.CellStyle.ForeColor = fore;
+            e.CellStyle.SelectionBackColor = back;
+            e.CellStyle.SelectionForeColor = fore;
         }
 
         private void btnKeluar_Click_1(object sender, EventArgs e)
