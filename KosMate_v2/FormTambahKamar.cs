@@ -75,7 +75,7 @@ namespace KosMate_v2
             try
             {
                 DataRow row = Koneksi.Temukan(
-                    "SELECT no_kamar, tipe_kamar, harga_per_bulan, status_kamar FROM tb_kamar WHERE id_kamar = @id;",
+                    "SELECT no_kamar, tipe_kamar, harga_per_bulan, status_kamar, fasilitas FROM tb_kamar WHERE id_kamar = @id;",
                     Koneksi.P("@id", idKamar));
 
                 if (row == null) return;
@@ -83,6 +83,7 @@ namespace KosMate_v2
                 if (txtNomor != null) txtNomor.Text = row["no_kamar"]?.ToString() ?? string.Empty;
                 cmbTipe.SelectedIndex = cmbTipe.FindStringExact(row["tipe_kamar"]?.ToString() ?? string.Empty);
                 if (txtHarga != null) txtHarga.Text = row["harga_per_bulan"]?.ToString() ?? string.Empty;
+                if (txtFasilitas != null) txtFasilitas.Text = row["fasilitas"]?.ToString() ?? string.Empty;
 
                 string status = row["status_kamar"]?.ToString() ?? "Kosong";
                 bool isTerisi = status.Equals("Terisi", StringComparison.OrdinalIgnoreCase);
@@ -103,6 +104,7 @@ namespace KosMate_v2
             string nomor = txtNomor != null ? txtNomor.Text.Trim() : string.Empty;
             string tipe = cmbTipe.SelectedItem?.ToString() ?? string.Empty;
             string hargaText = txtHarga != null ? txtHarga.Text.Trim() : string.Empty;
+            string fasilitas = txtFasilitas != null ? txtFasilitas.Text.Trim() : string.Empty;
             string status = (rbTerisi != null && rbTerisi.Checked) ? "Terisi" : "Kosong";
 
             if (string.IsNullOrWhiteSpace(nomor) || !decimal.TryParse(hargaText, out decimal harga))
@@ -136,32 +138,33 @@ namespace KosMate_v2
                 if (_idKamarEdit.HasValue)
                 {
                     string sqlUpdate = @"
-                        UPDATE tb_kamar
-                        SET no_kamar = @nomor,
-                            tipe_kamar = @tipe,
-                            harga_per_bulan = @harga,
-                            status_kamar = @status
-                        WHERE id_kamar = @id;";
+                    UPDATE tb_kamar
+                    SET no_kamar = @nomor,
+                        tipe_kamar = @tipe,
+                        harga_per_bulan = @harga,
+                        fasilitas = @fasilitas,
+                        status_kamar = @status
+                    WHERE id_kamar = @id;";
 
                     Koneksi.Jalankan(sqlUpdate,
                         Koneksi.P("@nomor", nomor),
                         Koneksi.P("@tipe", tipe),
                         Koneksi.P("@harga", harga),
+                        Koneksi.P("@fasilitas", fasilitas),
                         Koneksi.P("@status", status),
                         Koneksi.P("@id", _idKamarEdit.Value));
-
-                    // Koneksi.SinkronStatusKamar(_idKamarEdit.Value);
                 }
                 else
                 {
                     string sqlInsert = @"
-                        INSERT INTO tb_kamar (no_kamar, tipe_kamar, harga_per_bulan, status_kamar)
-                        VALUES (@nomor, @tipe, @harga, @status);";
+                    INSERT INTO tb_kamar (no_kamar, tipe_kamar, harga_per_bulan, fasilitas, status_kamar)
+                    VALUES (@nomor, @tipe, @harga, @fasilitas, @status);";
 
                     Koneksi.Jalankan(sqlInsert,
                         Koneksi.P("@nomor", nomor),
                         Koneksi.P("@tipe", tipe),
                         Koneksi.P("@harga", harga),
+                        Koneksi.P("@fasilitas", fasilitas),
                         Koneksi.P("@status", status));
                 }
 

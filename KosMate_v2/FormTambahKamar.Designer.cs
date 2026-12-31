@@ -45,6 +45,8 @@
             this.rbTerisi = new Guna.UI2.WinForms.Guna2RadioButton();
             this.btnBatal = new Guna.UI2.WinForms.Guna2Button();
             this.btnSimpan = new Guna.UI2.WinForms.Guna2Button();
+            this.txtFasilitas = new Guna.UI2.WinForms.Guna2TextBox();
+            this.lblFasilitas = new Guna.UI2.WinForms.Guna2HtmlLabel();
             this.guna2Panel1.SuspendLayout();
             this.pnlIconHeader.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.iconJudul)).BeginInit();
@@ -125,7 +127,7 @@
             this.lblStatus.BackColor = System.Drawing.Color.Transparent;
             this.lblStatus.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblStatus.ForeColor = System.Drawing.Color.Silver;
-            this.lblStatus.Location = new System.Drawing.Point(24, 318);
+            this.lblStatus.Location = new System.Drawing.Point(24, 392);
             this.lblStatus.Name = "lblStatus";
             this.lblStatus.Size = new System.Drawing.Size(90, 22);
             this.lblStatus.TabIndex = 4;
@@ -241,7 +243,7 @@
             this.rbKosong.CheckedState.InnerOffset = -4;
             this.rbKosong.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.rbKosong.ForeColor = System.Drawing.Color.White;
-            this.rbKosong.Location = new System.Drawing.Point(24, 342);
+            this.rbKosong.Location = new System.Drawing.Point(24, 416);
             this.rbKosong.Name = "rbKosong";
             this.rbKosong.Size = new System.Drawing.Size(80, 24);
             this.rbKosong.TabIndex = 11;
@@ -264,7 +266,7 @@
             this.rbTerisi.CheckedState.InnerOffset = -4;
             this.rbTerisi.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.rbTerisi.ForeColor = System.Drawing.Color.White;
-            this.rbTerisi.Location = new System.Drawing.Point(150, 342);
+            this.rbTerisi.Location = new System.Drawing.Point(150, 416);
             this.rbTerisi.Name = "rbTerisi";
             this.rbTerisi.Size = new System.Drawing.Size(64, 24);
             this.rbTerisi.TabIndex = 12;
@@ -293,7 +295,7 @@
             this.btnBatal.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.btnBatal.ImageOffset = new System.Drawing.Point(14, 0);
             this.btnBatal.ImageSize = new System.Drawing.Size(16, 16);
-            this.btnBatal.Location = new System.Drawing.Point(296, 414);
+            this.btnBatal.Location = new System.Drawing.Point(296, 462);
             this.btnBatal.Name = "btnBatal";
             this.btnBatal.Size = new System.Drawing.Size(120, 40);
             this.btnBatal.TabIndex = 16;
@@ -319,7 +321,7 @@
             this.btnSimpan.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.btnSimpan.ImageOffset = new System.Drawing.Point(14, 0);
             this.btnSimpan.ImageSize = new System.Drawing.Size(16, 16);
-            this.btnSimpan.Location = new System.Drawing.Point(166, 414);
+            this.btnSimpan.Location = new System.Drawing.Point(166, 462);
             this.btnSimpan.Name = "btnSimpan";
             this.btnSimpan.Size = new System.Drawing.Size(120, 40);
             this.btnSimpan.TabIndex = 15;
@@ -328,6 +330,42 @@
             this.btnSimpan.UseTransparentBackground = true;
             this.btnSimpan.Click += new System.EventHandler(this.btnSimpan_Click);
             // 
+            // txtFasilitas
+            // 
+            this.txtFasilitas.BorderColor = System.Drawing.Color.DimGray;
+            this.txtFasilitas.BorderRadius = 12;
+            this.txtFasilitas.Cursor = System.Windows.Forms.Cursors.IBeam;
+            this.txtFasilitas.DefaultText = "";
+            this.txtFasilitas.DisabledState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(208)))), ((int)(((byte)(208)))), ((int)(((byte)(208)))));
+            this.txtFasilitas.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(226)))), ((int)(((byte)(226)))));
+            this.txtFasilitas.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
+            this.txtFasilitas.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
+            this.txtFasilitas.FillColor = System.Drawing.Color.Black;
+            this.txtFasilitas.FocusedState.BorderColor = System.Drawing.Color.DodgerBlue;
+            this.txtFasilitas.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtFasilitas.ForeColor = System.Drawing.Color.White;
+            this.txtFasilitas.HoverState.BorderColor = System.Drawing.Color.Gray;
+            this.txtFasilitas.Location = new System.Drawing.Point(24, 349);
+            this.txtFasilitas.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            this.txtFasilitas.MaxLength = 12;
+            this.txtFasilitas.Name = "txtFasilitas";
+            this.txtFasilitas.PlaceholderForeColor = System.Drawing.Color.DarkGray;
+            this.txtFasilitas.PlaceholderText = "Contoh: AC, WiFi, KM Dalam";
+            this.txtFasilitas.SelectedText = "";
+            this.txtFasilitas.Size = new System.Drawing.Size(392, 36);
+            this.txtFasilitas.TabIndex = 18;
+            // 
+            // lblFasilitas
+            // 
+            this.lblFasilitas.BackColor = System.Drawing.Color.Transparent;
+            this.lblFasilitas.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblFasilitas.ForeColor = System.Drawing.Color.Silver;
+            this.lblFasilitas.Location = new System.Drawing.Point(24, 327);
+            this.lblFasilitas.Name = "lblFasilitas";
+            this.lblFasilitas.Size = new System.Drawing.Size(55, 22);
+            this.lblFasilitas.TabIndex = 17;
+            this.lblFasilitas.Text = "Fasilitas";
+            // 
             // FormTambahKamar
             // 
             this.AcceptButton = this.btnSimpan;
@@ -335,7 +373,9 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.BackColor = System.Drawing.Color.Black;
             this.CancelButton = this.btnBatal;
-            this.ClientSize = new System.Drawing.Size(547, 467);
+            this.ClientSize = new System.Drawing.Size(547, 542);
+            this.Controls.Add(this.txtFasilitas);
+            this.Controls.Add(this.lblFasilitas);
             this.Controls.Add(this.btnBatal);
             this.Controls.Add(this.btnSimpan);
             this.Controls.Add(this.rbTerisi);
@@ -383,5 +423,7 @@
         private Guna.UI2.WinForms.Guna2RadioButton rbTerisi;
         private Guna.UI2.WinForms.Guna2Button btnBatal;
         private Guna.UI2.WinForms.Guna2Button btnSimpan;
+        private Guna.UI2.WinForms.Guna2TextBox txtFasilitas;
+        private Guna.UI2.WinForms.Guna2HtmlLabel lblFasilitas;
     }
 }

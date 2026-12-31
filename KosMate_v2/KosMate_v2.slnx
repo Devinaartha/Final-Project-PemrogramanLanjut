@@ -6,4 +6,7 @@
   <Project Path="KosMate_v2.csproj" Id="833a3a86-473a-4dee-8e11-c4f211bb9279">
     <Platform Solution="*|x64" Project="x64" />
   </Project>
+  <Properties Name="SolutionProperties">
+    <Property Name="WorkspaceFolder" Value="..\Database" />
+  </Properties>
 </Solution>
