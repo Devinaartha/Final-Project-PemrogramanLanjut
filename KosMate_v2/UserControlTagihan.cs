@@ -111,8 +111,12 @@ namespace KosMate_v2
             int total = Convert.ToInt32(Koneksi.Skalar("SELECT COUNT(*) FROM tb_tagihan;"));
             int lunas = Convert.ToInt32(Koneksi.Skalar("SELECT COUNT(*) FROM tb_tagihan WHERE status_tagihan = 'Lunas';"));
             int belumLunas = Convert.ToInt32(Koneksi.Skalar("SELECT COUNT(*) FROM tb_tagihan WHERE status_tagihan <> 'Lunas';"));
-            decimal totalRupiahBelumLunas = Convert.ToDecimal(Koneksi.Skalar(
-                "SELECT IFNULL(SUM(jumlah_tagihan), 0) FROM tb_tagihan WHERE status_tagihan <> 'Lunas';"));
+            decimal totalRupiahBelumLunas = Convert.ToDecimal(Koneksi.Skalar(@"
+                SELECT IFNULL(SUM(t.jumlah_tagihan - IFNULL((SELECT SUM(b.nominal_bayar)
+                                                              FROM tb_pembayaran b
+                                                              WHERE b.id_tagihan = t.id_tagihan), 0)), 0)
+                FROM tb_tagihan t
+                WHERE t.status_tagihan <> 'Lunas';"));
 
             // Sesuaikan nama ke-4 label ini dengan (Name) di Properties Designer kamu
             if (lblTotalTagihanKos != null) lblTotalTagihanKos.Text = total.ToString();

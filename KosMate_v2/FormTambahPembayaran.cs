@@ -31,7 +31,7 @@ namespace KosMate_v2
                 FROM tb_penghuni p
                 LEFT JOIN tb_kamar k ON k.id_kamar = p.id_kamar
                 WHERE EXISTS (SELECT 1 FROM tb_tagihan t
-                              WHERE t.id_penghuni = p.id_penghuni AND t.status_tagihan = 'Belum Lunas')
+                            WHERE t.id_penghuni = p.id_penghuni AND t.status_tagihan <> 'Lunas')
                 ORDER BY p.nama_penghuni;");
 
             cmbPenghuni.DisplayMember = "teks";
@@ -155,7 +155,7 @@ namespace KosMate_v2
                                                     AND b.id_pembayaran <> @pay), 0) AS sisa
                 FROM tb_tagihan t
                 WHERE t.id_penghuni = @p
-                  AND (t.status_tagihan = 'Belum Lunas' OR t.id_tagihan = @tag)
+                 AND (t.status_tagihan <> 'Lunas' OR t.id_tagihan = @tag)
                 ORDER BY t.id_tagihan;",
                 Koneksi.P("@p", idPenghuni), Koneksi.P("@pay", _idEdit), Koneksi.P("@tag", _idTagihan));
 

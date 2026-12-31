@@ -66,6 +66,26 @@ namespace KosMate_v2
 
             SetCheckedMenu(btnDashboard);
             MuatRingkasanDashboard();
+            SinkronStatusKamar();
+        }
+
+        // Samakan status semua kamar dengan data penghuni aktif
+        private void SinkronStatusKamar()
+        {
+            try
+            {
+                Koneksi.Jalankan(@"
+            UPDATE tb_kamar
+            SET status_kamar = CASE WHEN EXISTS (
+                    SELECT 1 FROM tb_penghuni p
+                    WHERE p.id_kamar = tb_kamar.id_kamar
+                      AND p.status_penghuni = 'Aktif')
+                THEN 'Terisi' ELSE 'Kosong' END;");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Gagal memperbarui status kamar: " + ex.Message);
+            }
         }
 
         private void LoadUserControl(UserControl uc, Guna2Button menuButton)
@@ -74,6 +94,7 @@ namespace KosMate_v2
                 return;
 
             LepasUserControlSaja();
+            SinkronStatusKamar();
 
             if (pnlDashboard != null)
                 pnlDashboard.Visible = false;
