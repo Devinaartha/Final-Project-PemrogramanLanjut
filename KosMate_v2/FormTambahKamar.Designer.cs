@@ -58,7 +58,7 @@
             this.guna2Panel1.Controls.Add(this.lblSubJudul);
             this.guna2Panel1.Controls.Add(this.lblJudul);
             this.guna2Panel1.Dock = System.Windows.Forms.DockStyle.Top;
-            this.guna2Panel1.FillColor = System.Drawing.Color.FromArgb(12, 74, 110);
+            this.guna2Panel1.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(74)))), ((int)(((byte)(110)))));
             this.guna2Panel1.Location = new System.Drawing.Point(0, 0);
             this.guna2Panel1.Name = "guna2Panel1";
             this.guna2Panel1.Size = new System.Drawing.Size(547, 70);
@@ -69,7 +69,7 @@
             this.pnlIconHeader.BackColor = System.Drawing.Color.Transparent;
             this.pnlIconHeader.BorderRadius = 22;
             this.pnlIconHeader.Controls.Add(this.iconJudul);
-            this.pnlIconHeader.FillColor = System.Drawing.Color.FromArgb(186, 230, 253);
+            this.pnlIconHeader.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(186)))), ((int)(((byte)(230)))), ((int)(((byte)(253)))));
             this.pnlIconHeader.Location = new System.Drawing.Point(24, 13);
             this.pnlIconHeader.Name = "pnlIconHeader";
             this.pnlIconHeader.Size = new System.Drawing.Size(44, 44);
@@ -79,8 +79,9 @@
             // iconJudul
             // 
             this.iconJudul.BackColor = System.Drawing.Color.Transparent;
+            this.iconJudul.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(74)))), ((int)(((byte)(110)))));
             this.iconJudul.IconChar = FontAwesome.Sharp.IconChar.Bed;
-            this.iconJudul.IconColor = System.Drawing.Color.FromArgb(12, 74, 110);
+            this.iconJudul.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(74)))), ((int)(((byte)(110)))));
             this.iconJudul.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.iconJudul.IconSize = 24;
             this.iconJudul.Location = new System.Drawing.Point(10, 10);
@@ -93,7 +94,7 @@
             // 
             this.lblSubJudul.BackColor = System.Drawing.Color.Transparent;
             this.lblSubJudul.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblSubJudul.ForeColor = System.Drawing.Color.FromArgb(186, 230, 253);
+            this.lblSubJudul.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(186)))), ((int)(((byte)(230)))), ((int)(((byte)(253)))));
             this.lblSubJudul.Location = new System.Drawing.Point(80, 42);
             this.lblSubJudul.Name = "lblSubJudul";
             this.lblSubJudul.Size = new System.Drawing.Size(241, 22);
@@ -115,7 +116,7 @@
             // 
             this.lblNomor.BackColor = System.Drawing.Color.Transparent;
             this.lblNomor.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblNomor.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+            this.lblNomor.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
             this.lblNomor.Location = new System.Drawing.Point(24, 90);
             this.lblNomor.Name = "lblNomor";
             this.lblNomor.Size = new System.Drawing.Size(95, 22);
@@ -126,7 +127,7 @@
             // 
             this.lblStatus.BackColor = System.Drawing.Color.Transparent;
             this.lblStatus.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblStatus.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+            this.lblStatus.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
             this.lblStatus.Location = new System.Drawing.Point(24, 392);
             this.lblStatus.Name = "lblStatus";
             this.lblStatus.Size = new System.Drawing.Size(90, 22);
@@ -137,7 +138,7 @@
             // 
             this.lblHarga.BackColor = System.Drawing.Color.Transparent;
             this.lblHarga.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblHarga.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+            this.lblHarga.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
             this.lblHarga.Location = new System.Drawing.Point(24, 242);
             this.lblHarga.Name = "lblHarga";
             this.lblHarga.Size = new System.Drawing.Size(160, 22);
@@ -148,7 +149,7 @@
             // 
             this.lblTipe.BackColor = System.Drawing.Color.Transparent;
             this.lblTipe.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTipe.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+            this.lblTipe.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
             this.lblTipe.Location = new System.Drawing.Point(24, 166);
             this.lblTipe.Name = "lblTipe";
             this.lblTipe.Size = new System.Drawing.Size(77, 22);
@@ -157,7 +158,7 @@
             // 
             // txtNomor
             // 
-            this.txtNomor.BorderColor = System.Drawing.Color.FromArgb(203, 213, 225);
+            this.txtNomor.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
             this.txtNomor.BorderRadius = 12;
             this.txtNomor.Cursor = System.Windows.Forms.Cursors.IBeam;
             this.txtNomor.DefaultText = "";
@@ -165,24 +166,23 @@
             this.txtNomor.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(226)))), ((int)(((byte)(226)))));
             this.txtNomor.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
             this.txtNomor.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
-            this.txtNomor.FillColor = System.Drawing.Color.White;
-            this.txtNomor.FocusedState.BorderColor = System.Drawing.Color.FromArgb(14, 165, 233);
+            this.txtNomor.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(14)))), ((int)(((byte)(165)))), ((int)(((byte)(233)))));
             this.txtNomor.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.txtNomor.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
-            this.txtNomor.HoverState.BorderColor = System.Drawing.Color.FromArgb(14, 165, 233);
+            this.txtNomor.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            this.txtNomor.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(14)))), ((int)(((byte)(165)))), ((int)(((byte)(233)))));
             this.txtNomor.Location = new System.Drawing.Point(24, 112);
             this.txtNomor.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.txtNomor.MaxLength = 10;
             this.txtNomor.Name = "txtNomor";
-            this.txtNomor.PlaceholderForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
-            this.txtNomor.PlaceholderText = "Contoh: A-01";
+            this.txtNomor.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.txtNomor.PlaceholderText = "Contoh: A01";
             this.txtNomor.SelectedText = "";
             this.txtNomor.Size = new System.Drawing.Size(392, 36);
             this.txtNomor.TabIndex = 7;
             // 
             // txtHarga
             // 
-            this.txtHarga.BorderColor = System.Drawing.Color.FromArgb(203, 213, 225);
+            this.txtHarga.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
             this.txtHarga.BorderRadius = 12;
             this.txtHarga.Cursor = System.Windows.Forms.Cursors.IBeam;
             this.txtHarga.DefaultText = "";
@@ -190,16 +190,15 @@
             this.txtHarga.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(226)))), ((int)(((byte)(226)))));
             this.txtHarga.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
             this.txtHarga.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
-            this.txtHarga.FillColor = System.Drawing.Color.White;
-            this.txtHarga.FocusedState.BorderColor = System.Drawing.Color.FromArgb(14, 165, 233);
+            this.txtHarga.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(14)))), ((int)(((byte)(165)))), ((int)(((byte)(233)))));
             this.txtHarga.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.txtHarga.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
-            this.txtHarga.HoverState.BorderColor = System.Drawing.Color.FromArgb(14, 165, 233);
+            this.txtHarga.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            this.txtHarga.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(14)))), ((int)(((byte)(165)))), ((int)(((byte)(233)))));
             this.txtHarga.Location = new System.Drawing.Point(24, 264);
             this.txtHarga.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.txtHarga.MaxLength = 12;
             this.txtHarga.Name = "txtHarga";
-            this.txtHarga.PlaceholderForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
+            this.txtHarga.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
             this.txtHarga.PlaceholderText = "Contoh: 1500000";
             this.txtHarga.SelectedText = "";
             this.txtHarga.Size = new System.Drawing.Size(392, 36);
@@ -208,7 +207,7 @@
             // 
             // txtTipe
             // 
-            this.txtTipe.BorderColor = System.Drawing.Color.FromArgb(203, 213, 225);
+            this.txtTipe.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
             this.txtTipe.BorderRadius = 12;
             this.txtTipe.Cursor = System.Windows.Forms.Cursors.IBeam;
             this.txtTipe.DefaultText = "";
@@ -216,16 +215,15 @@
             this.txtTipe.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(226)))), ((int)(((byte)(226)))));
             this.txtTipe.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
             this.txtTipe.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
-            this.txtTipe.FillColor = System.Drawing.Color.White;
-            this.txtTipe.FocusedState.BorderColor = System.Drawing.Color.FromArgb(14, 165, 233);
+            this.txtTipe.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(14)))), ((int)(((byte)(165)))), ((int)(((byte)(233)))));
             this.txtTipe.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.txtTipe.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
-            this.txtTipe.HoverState.BorderColor = System.Drawing.Color.FromArgb(14, 165, 233);
+            this.txtTipe.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            this.txtTipe.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(14)))), ((int)(((byte)(165)))), ((int)(((byte)(233)))));
             this.txtTipe.Location = new System.Drawing.Point(24, 188);
             this.txtTipe.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.txtTipe.MaxLength = 30;
             this.txtTipe.Name = "txtTipe";
-            this.txtTipe.PlaceholderForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
+            this.txtTipe.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
             this.txtTipe.PlaceholderText = "Contoh: Standar";
             this.txtTipe.SelectedText = "";
             this.txtTipe.Size = new System.Drawing.Size(392, 36);
@@ -236,20 +234,20 @@
             this.rbKosong.AutoSize = true;
             this.rbKosong.BackColor = System.Drawing.Color.Transparent;
             this.rbKosong.Checked = true;
-            this.rbKosong.CheckedState.BorderColor = System.Drawing.Color.FromArgb(14, 165, 233);
+            this.rbKosong.CheckedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(14)))), ((int)(((byte)(165)))), ((int)(((byte)(233)))));
             this.rbKosong.CheckedState.BorderThickness = 0;
             this.rbKosong.CheckedState.FillColor = System.Drawing.Color.White;
-            this.rbKosong.CheckedState.InnerColor = System.Drawing.Color.FromArgb(14, 165, 233);
+            this.rbKosong.CheckedState.InnerColor = System.Drawing.Color.FromArgb(((int)(((byte)(14)))), ((int)(((byte)(165)))), ((int)(((byte)(233)))));
             this.rbKosong.CheckedState.InnerOffset = -4;
             this.rbKosong.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.rbKosong.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+            this.rbKosong.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
             this.rbKosong.Location = new System.Drawing.Point(24, 416);
             this.rbKosong.Name = "rbKosong";
             this.rbKosong.Size = new System.Drawing.Size(80, 24);
             this.rbKosong.TabIndex = 11;
             this.rbKosong.TabStop = true;
             this.rbKosong.Text = "Kosong";
-            this.rbKosong.UncheckedState.BorderColor = System.Drawing.Color.FromArgb(148, 163, 184);
+            this.rbKosong.UncheckedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(148)))), ((int)(((byte)(163)))), ((int)(((byte)(184)))));
             this.rbKosong.UncheckedState.BorderThickness = 2;
             this.rbKosong.UncheckedState.FillColor = System.Drawing.Color.White;
             this.rbKosong.UncheckedState.InnerColor = System.Drawing.Color.Transparent;
@@ -259,19 +257,19 @@
             // 
             this.rbTerisi.AutoSize = true;
             this.rbTerisi.BackColor = System.Drawing.Color.Transparent;
-            this.rbTerisi.CheckedState.BorderColor = System.Drawing.Color.FromArgb(14, 165, 233);
+            this.rbTerisi.CheckedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(14)))), ((int)(((byte)(165)))), ((int)(((byte)(233)))));
             this.rbTerisi.CheckedState.BorderThickness = 0;
             this.rbTerisi.CheckedState.FillColor = System.Drawing.Color.White;
-            this.rbTerisi.CheckedState.InnerColor = System.Drawing.Color.FromArgb(14, 165, 233);
+            this.rbTerisi.CheckedState.InnerColor = System.Drawing.Color.FromArgb(((int)(((byte)(14)))), ((int)(((byte)(165)))), ((int)(((byte)(233)))));
             this.rbTerisi.CheckedState.InnerOffset = -4;
             this.rbTerisi.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.rbTerisi.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+            this.rbTerisi.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
             this.rbTerisi.Location = new System.Drawing.Point(150, 416);
             this.rbTerisi.Name = "rbTerisi";
             this.rbTerisi.Size = new System.Drawing.Size(64, 24);
             this.rbTerisi.TabIndex = 12;
             this.rbTerisi.Text = "Terisi";
-            this.rbTerisi.UncheckedState.BorderColor = System.Drawing.Color.FromArgb(148, 163, 184);
+            this.rbTerisi.UncheckedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(148)))), ((int)(((byte)(163)))), ((int)(((byte)(184)))));
             this.rbTerisi.UncheckedState.BorderThickness = 2;
             this.rbTerisi.UncheckedState.FillColor = System.Drawing.Color.White;
             this.rbTerisi.UncheckedState.InnerColor = System.Drawing.Color.Transparent;
@@ -287,10 +285,10 @@
             this.btnBatal.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
             this.btnBatal.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
             this.btnBatal.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnBatal.FillColor = System.Drawing.Color.FromArgb(100, 116, 139);
+            this.btnBatal.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
             this.btnBatal.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnBatal.ForeColor = System.Drawing.Color.White;
-            this.btnBatal.HoverState.FillColor = System.Drawing.Color.FromArgb(71, 85, 105);
+            this.btnBatal.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(71)))), ((int)(((byte)(85)))), ((int)(((byte)(105)))));
             this.btnBatal.Image = ((System.Drawing.Image)(resources.GetObject("btnBatal.Image")));
             this.btnBatal.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.btnBatal.ImageOffset = new System.Drawing.Point(14, 0);
@@ -313,10 +311,10 @@
             this.btnSimpan.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
             this.btnSimpan.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
             this.btnSimpan.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnSimpan.FillColor = System.Drawing.Color.FromArgb(12, 74, 110);
+            this.btnSimpan.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(74)))), ((int)(((byte)(110)))));
             this.btnSimpan.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnSimpan.ForeColor = System.Drawing.Color.White;
-            this.btnSimpan.HoverState.FillColor = System.Drawing.Color.FromArgb(14, 165, 233);
+            this.btnSimpan.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(14)))), ((int)(((byte)(165)))), ((int)(((byte)(233)))));
             this.btnSimpan.Image = ((System.Drawing.Image)(resources.GetObject("btnSimpan.Image")));
             this.btnSimpan.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.btnSimpan.ImageOffset = new System.Drawing.Point(14, 0);
@@ -332,7 +330,7 @@
             // 
             // txtFasilitas
             // 
-            this.txtFasilitas.BorderColor = System.Drawing.Color.FromArgb(203, 213, 225);
+            this.txtFasilitas.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
             this.txtFasilitas.BorderRadius = 12;
             this.txtFasilitas.Cursor = System.Windows.Forms.Cursors.IBeam;
             this.txtFasilitas.DefaultText = "";
@@ -340,16 +338,15 @@
             this.txtFasilitas.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(226)))), ((int)(((byte)(226)))));
             this.txtFasilitas.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
             this.txtFasilitas.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
-            this.txtFasilitas.FillColor = System.Drawing.Color.White;
-            this.txtFasilitas.FocusedState.BorderColor = System.Drawing.Color.FromArgb(14, 165, 233);
+            this.txtFasilitas.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(14)))), ((int)(((byte)(165)))), ((int)(((byte)(233)))));
             this.txtFasilitas.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.txtFasilitas.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
-            this.txtFasilitas.HoverState.BorderColor = System.Drawing.Color.FromArgb(14, 165, 233);
+            this.txtFasilitas.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            this.txtFasilitas.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(14)))), ((int)(((byte)(165)))), ((int)(((byte)(233)))));
             this.txtFasilitas.Location = new System.Drawing.Point(24, 349);
             this.txtFasilitas.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.txtFasilitas.MaxLength = 12;
             this.txtFasilitas.Name = "txtFasilitas";
-            this.txtFasilitas.PlaceholderForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
+            this.txtFasilitas.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
             this.txtFasilitas.PlaceholderText = "Contoh: AC, WiFi, KM Dalam";
             this.txtFasilitas.SelectedText = "";
             this.txtFasilitas.Size = new System.Drawing.Size(392, 36);
@@ -359,7 +356,7 @@
             // 
             this.lblFasilitas.BackColor = System.Drawing.Color.Transparent;
             this.lblFasilitas.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblFasilitas.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+            this.lblFasilitas.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
             this.lblFasilitas.Location = new System.Drawing.Point(24, 327);
             this.lblFasilitas.Name = "lblFasilitas";
             this.lblFasilitas.Size = new System.Drawing.Size(55, 22);
@@ -371,7 +368,7 @@
             this.AcceptButton = this.btnSimpan;
             this.AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
-            this.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
             this.CancelButton = this.btnBatal;
             this.ClientSize = new System.Drawing.Size(547, 542);
             this.Controls.Add(this.txtFasilitas);

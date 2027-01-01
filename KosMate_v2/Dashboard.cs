@@ -21,6 +21,64 @@ namespace KosMate_v2
         public Dashboard()
         {
             InitializeComponent();
+            dgvTerbaru.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+
+            pnlDashboard.SizeChanged += (s, e) => LayoutDashboard();
+            this.Load += (s, e) => LayoutDashboard();
+            this.Shown += (s, e) => LayoutDashboard();
+        }
+        private void LayoutDashboard()
+        {
+            if (pnlDashboard.ClientSize.Width < 200 || pnlDashboard.ClientSize.Height < 200) return;
+
+            SuspendLayout();
+
+            const int padX = 24;     // margin kiri/kanan/bawah
+            const int gap = 14;     // jarak antar panel
+            const int cardH = 90;    // tinggi kartu ringkasan
+
+            int totalW = pnlDashboard.ClientSize.Width;
+            int totalH = pnlDashboard.ClientSize.Height;
+            int w = totalW - padX * 2;
+
+            // ===== Header: tanggal nempel kanan =====
+            lbltanggalDash.Left = totalW - lbltanggalDash.Width - padX;
+
+            // ===== Baris 1: 4 kartu sama lebar =====
+            int top1 = pnlHeaderDash.Bottom + 6;
+            int cardW = (w - gap * 3) / 4;
+            Panel[] cards = { pnlPendapatan, pnlkosong, pnlAktif, pnlBelumLunas };
+            for (int i = 0; i < cards.Length; i++)
+                cards[i].SetBounds(padX + i * (cardW + gap), top1, cardW, cardH);
+
+            // ===== Baris 2 & 3: bagi sisa tinggi =====
+            int top2 = top1 + cardH + gap;
+            int rowH = (totalH - top2 - padX - gap) / 2;
+            int top3 = top2 + rowH + gap;
+
+            int leftW = (int)((w - gap) * 0.60);   // kolom kiri 60%
+            int rightW = w - gap - leftW;           // kolom kanan 40%
+            int rightX = padX + leftW + gap;
+
+            pnlGrafikBar.SetBounds(padX, top2, leftW, rowH);   // Pendapatan 6 bulan
+            pnlGrafikKamara.SetBounds(rightX, top2, rightW, rowH); // Status Kamar
+            pnlTabelBayar.SetBounds(padX, top3, leftW, rowH);   // Pembayaran terbaru
+            pnlGrafikTagihan.SetBounds(rightX, top3, rightW, rowH); // Status Tagihan
+
+            // ===== Isi panel: chart & tabel ikut melebar =====
+            FitInside(chartPendapatan, pnlGrafikBar);
+            FitInside(chartKamar, pnlGrafikKamara);
+            FitInside(chartTagihan, pnlGrafikTagihan);
+            FitInside(dgvTerbaru, pnlTabelBayar);
+
+            ResumeLayout();
+        }
+
+        // isi panel, sisakan ruang untuk judul di atas
+        private void FitInside(Control c, Control parent)
+        {
+            const int pad = 10, titleH = 40;
+            c.SetBounds(pad, titleH, parent.Width - pad * 2, parent.Height - titleH - pad);
         }
 
         private void Dashboard_Load(object sender, EventArgs e)

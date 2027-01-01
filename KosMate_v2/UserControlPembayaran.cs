@@ -13,6 +13,7 @@ using Guna.UI2.WinForms;
 
 namespace KosMate_v2
 {
+
     public partial class UserControlPembayaran : UserControl
     {
         private bool _siap = false;

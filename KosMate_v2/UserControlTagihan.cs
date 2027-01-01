@@ -15,6 +15,7 @@ namespace KosMate_v2
 {
     public partial class UserControlTagihan : UserControl
     {
+
         public UserControlTagihan()
         {
             InitializeComponent();

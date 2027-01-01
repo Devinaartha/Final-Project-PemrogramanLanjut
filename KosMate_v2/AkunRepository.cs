@@ -11,7 +11,7 @@ namespace KosMate_v2
     internal static class AkunRepository
     {
         private static readonly string Folder = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "KosKataKita");
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "KosSamudra");
         private static readonly string FileAkun = Path.Combine(Folder, "akun.txt");
 
         public static bool AdaAkun()

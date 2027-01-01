@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Guna.UI2.WinForms;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -13,9 +14,32 @@ namespace KosMate_v2
 {
     public partial class UserControlPenghuni : UserControl
     {
+        private Guna2Panel pnlToolbar, pnlTabel;
         public UserControlPenghuni()
         {
             InitializeComponent();
+            BuildContainers();
+
+            this.Load += (s, e) => LayoutPenghuni();
+            this.SizeChanged += (s, e) => LayoutPenghuni();
+
+            // warna badge status
+            dgvPenghuni.CellFormatting += (s, e) =>
+            {
+                if (e.RowIndex < 0 || dgvPenghuni.Columns[e.ColumnIndex] != colStatus) return;
+
+                string v = e.Value?.ToString();
+                if (v == "Aktif")
+                {
+                    e.CellStyle.BackColor = Color.FromArgb(220, 252, 231);
+                    e.CellStyle.ForeColor = Color.FromArgb(22, 101, 52);
+                }
+                else if (v == "Keluar")
+                {
+                    e.CellStyle.BackColor = Color.FromArgb(254, 226, 226);
+                    e.CellStyle.ForeColor = Color.FromArgb(153, 27, 27);
+                }
+            };
 
             if (txtCari != null)
             {
@@ -35,7 +59,72 @@ namespace KosMate_v2
                 btnHapus.Click += btnHapusPenghuni_Click;
             }
         }
+        private Guna2Panel MakeCard() => new Guna2Panel
+        {
+            FillColor = Color.White,
+            BorderColor = Color.FromArgb(226, 232, 240),
+            BorderThickness = 1,
+            BorderRadius = 12,
+            Anchor = AnchorStyles.Top | AnchorStyles.Left
+        };
+        private void BuildContainers()
+        {
+            pnlToolbar = MakeCard();
+            pnlTabel = MakeCard();
+            this.Controls.Add(pnlToolbar);
+            this.Controls.Add(pnlTabel);
 
+            pnlToolbar.Controls.AddRange(new Control[] { txtCari, cmbListStatus, btnTambah, btnUbah, btnHapus });
+            pnlTabel.Controls.AddRange(new Control[] { dgvPenghuni, lblJumlah, lblStatusTotal });
+
+            foreach (Control c in new Control[] { txtCari, cmbListStatus, btnTambah, btnUbah, btnHapus,
+                                          dgvPenghuni, lblJumlah, lblStatusTotal,
+                                          pnlTotalPenghuni, pnlPenghuniAktif, pnlPenghuniKeluar })
+                c.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+
+            dgvPenghuni.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvPenghuni.CellBorderStyle = DataGridViewCellBorderStyle.Single;
+            dgvPenghuni.GridColor = Color.FromArgb(226, 232, 240);
+        }
+        private void LayoutPenghuni()
+        {
+            if (pnlToolbar == null || ClientSize.Width < 300 || ClientSize.Height < 300) return;
+            SuspendLayout();
+
+            const int padX = 20, gap = 14, cardH = 90, top1 = 100, toolH = 56, foot = 36;
+            int w = ClientSize.Width - padX * 2;
+
+            // ===== 3 kartu sama lebar =====
+            int cw = (w - gap * 2) / 3;
+            pnlTotalPenghuni.SetBounds(padX, top1, cw, cardH);
+            pnlPenghuniAktif.SetBounds(padX + cw + gap, top1, cw, cardH);
+            pnlPenghuniKeluar.SetBounds(padX + (cw + gap) * 2, top1, w - (cw + gap) * 2, cardH);
+
+            // ===== Toolbar =====
+            int topTool = top1 + cardH + gap;
+            pnlToolbar.SetBounds(padX, topTool, w, toolH);
+
+            txtCari.SetBounds(12, (toolH - txtCari.Height) / 2, 360, txtCari.Height);
+            cmbListStatus.SetBounds(txtCari.Right + 10, (toolH - cmbListStatus.Height) / 2, 180, cmbListStatus.Height);
+
+            int x = pnlToolbar.Width - 12;
+            foreach (var b in new[] { btnHapus, btnUbah, btnTambah })
+            {
+                x -= b.Width;
+                b.Location = new Point(x, (toolH - b.Height) / 2);
+                x -= 8;
+            }
+
+            // ===== Kartu tabel =====
+            int topTabel = topTool + toolH + gap;
+            pnlTabel.SetBounds(padX, topTabel, w, ClientSize.Height - topTabel - padX);
+
+            dgvPenghuni.SetBounds(10, 10, pnlTabel.Width - 20, pnlTabel.Height - 10 - foot);
+            lblJumlah.Location = new Point(14, pnlTabel.Height - foot + 8);
+            lblStatusTotal.Location = new Point(lblJumlah.Right + 8, lblJumlah.Top);
+
+            ResumeLayout();
+        }
         private void UserControlPenghuni_Load(object sender, EventArgs e)
         {
             if (Koneksi.ModeDesain) return;

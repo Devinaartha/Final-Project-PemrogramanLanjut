@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Guna.UI2.WinForms;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -13,9 +14,26 @@ namespace KosMate_v2
 {
     public partial class UserControlKamar : UserControl
     {
+        private Guna2Panel pnlToolbar, pnlTabel;
+
         public UserControlKamar()
         {
             InitializeComponent();
+            BuildContainers();
+
+            this.Load += (s, e) => LayoutKamar();
+            this.SizeChanged += (s, e) => LayoutKamar();
+
+            // badge status "Terisi" (biru muda seperti target)
+            dgvKamar.CellFormatting += (s, e) =>
+            {
+                if (e.RowIndex >= 0 && dgvKamar.Columns[e.ColumnIndex] == colStatus
+                    && e.Value?.ToString() == "Terisi")
+                {
+                    e.CellStyle.BackColor = Color.FromArgb(219, 234, 254);
+                    e.CellStyle.ForeColor = Color.FromArgb(30, 64, 175);
+                }
+            };
 
             if (txtCari != null)
             {
@@ -34,6 +52,74 @@ namespace KosMate_v2
                 btnHapus.Click -= btnHapusKamar_Click;
                 btnHapus.Click += btnHapusKamar_Click;
             }
+        }
+        private Guna2Panel MakeCard() => new Guna2Panel
+        {
+            FillColor = Color.White,
+            BorderColor = Color.FromArgb(226, 232, 240),
+            BorderThickness = 1,
+            BorderRadius = 12,
+            Anchor = AnchorStyles.Top | AnchorStyles.Left
+        };
+        private void BuildContainers()
+        {
+            pnlToolbar = MakeCard();
+            pnlTabel = MakeCard();
+            this.Controls.Add(pnlToolbar);
+            this.Controls.Add(pnlTabel);
+
+            // pindahkan kontrol ke dalam kartu
+            pnlToolbar.Controls.AddRange(new Control[] { txtCari, cmbListStatus, btnTambah, btnUbah, btnHapus });
+            pnlTabel.Controls.AddRange(new Control[] { dgvKamar, lblJumlah, lblStatusTotal });
+
+            // posisi diatur kode, jadi matikan anchor bawaan
+            foreach (Control c in new Control[] { txtCari, cmbListStatus, btnTambah, btnUbah, btnHapus,
+                                          dgvKamar, lblJumlah, lblStatusTotal,
+                                          pnlTotalKamar, pnlKamarTerisi, pnlKamarKosong })
+                c.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+
+            dgvKamar.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvKamar.CellBorderStyle = DataGridViewCellBorderStyle.Single;
+            dgvKamar.GridColor = Color.FromArgb(226, 232, 240);
+        }
+        private void LayoutKamar()
+        {
+            if (pnlToolbar == null || ClientSize.Width < 300 || ClientSize.Height < 300) return;
+            SuspendLayout();
+
+            const int padX = 20, gap = 14, cardH = 90, top1 = 100, toolH = 56, foot = 36;
+            int w = ClientSize.Width - padX * 2;
+
+            // ===== 3 kartu sama lebar =====
+            int cw = (w - gap * 2) / 3;
+            pnlTotalKamar.SetBounds(padX, top1, cw, cardH);
+            pnlKamarTerisi.SetBounds(padX + cw + gap, top1, cw, cardH);
+            pnlKamarKosong.SetBounds(padX + (cw + gap) * 2, top1, w - (cw + gap) * 2, cardH);
+
+            // ===== Toolbar: search + filter kiri, tombol kanan =====
+            int topTool = top1 + cardH + gap;
+            pnlToolbar.SetBounds(padX, topTool, w, toolH);
+
+            txtCari.SetBounds(12, (toolH - txtCari.Height) / 2, 360, txtCari.Height);
+            cmbListStatus.SetBounds(txtCari.Right + 10, (toolH - cmbListStatus.Height) / 2, 180, cmbListStatus.Height);
+
+            int x = pnlToolbar.Width - 12;
+            foreach (var b in new[] { btnHapus, btnUbah, btnTambah })
+            {
+                x -= b.Width;
+                b.Location = new Point(x, (toolH - b.Height) / 2);
+                x -= 8;
+            }
+
+            // ===== Kartu tabel: isi sisa tinggi =====
+            int topTabel = topTool + toolH + gap;
+            pnlTabel.SetBounds(padX, topTabel, w, ClientSize.Height - topTabel - padX);
+
+            dgvKamar.SetBounds(10, 10, pnlTabel.Width - 20, pnlTabel.Height - 10 - foot);
+            lblJumlah.Location = new Point(14, pnlTabel.Height - foot + 8);
+            lblStatusTotal.Location = new Point(lblJumlah.Right + 8, lblJumlah.Top);
+
+            ResumeLayout();
         }
 
 
