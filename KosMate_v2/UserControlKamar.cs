@@ -229,9 +229,9 @@ namespace KosMate_v2
             {
                 string status = e.Value.ToString().Trim();
                 if (status.Equals("Kosong", StringComparison.OrdinalIgnoreCase))
-                    e.CellStyle.ForeColor = Color.MediumSeaGreen;
+                    e.CellStyle.ForeColor = Color.FromArgb(3, 105, 161);
                 else if (status.Equals("Terisi", StringComparison.OrdinalIgnoreCase))
-                    e.CellStyle.ForeColor = Color.Goldenrod;
+                    e.CellStyle.ForeColor = Color.FromArgb(12, 74, 110);
             }
         }
 

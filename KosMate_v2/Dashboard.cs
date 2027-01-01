@@ -14,9 +14,9 @@ namespace KosMate_v2
 {
     public partial class Dashboard : Form
     {
-        private readonly Color _normalForeColor = Color.FromArgb(205, 230, 245);
-        private readonly Color _activeFillColor = Color.FromArgb(14, 165, 233);
-        private readonly Color _activeForeColor = Color.FromArgb(8, 47, 73);
+        private readonly Color _normalForeColor = Color.White;
+        private readonly Color _activeFillColor = Color.FromArgb(186, 230, 253);
+        private readonly Color _activeForeColor = Color.FromArgb(15, 23, 42);
 
         public Dashboard()
         {
@@ -216,6 +216,54 @@ namespace KosMate_v2
                 new List<string> { "Belum Lunas", "Lunas" },
                 new List<double> { tagihanBelumLunas, tagihanLunas },
                 new List<Color> { Color.FromArgb(220, 38, 38), Color.FromArgb(22, 163, 74) });
+
+            StyleDiagram();
+        }
+
+        private void StyleDiagram()
+        {
+            Color navy = Color.FromArgb(12, 74, 110);
+            Color aksen = Color.FromArgb(14, 165, 233);
+            Color teks = Color.FromArgb(15, 23, 42);
+
+            // diagram batang
+            var area = chartPendapatan.ChartAreas[0];
+            area.AxisY.Enabled = AxisEnabled.False;
+            area.AxisY.MajorGrid.Enabled = false;
+            area.AxisX.MajorGrid.Enabled = false;
+            area.AxisX.MajorTickMark.Enabled = false;
+            area.AxisX.LineColor = Color.FromArgb(226, 232, 240);
+
+            var batang = chartPendapatan.Series[0];
+            batang.ChartType = SeriesChartType.Column;
+            batang["PointWidth"] = "0.55";
+            var id = new CultureInfo("id-ID");
+            for (int i = 0; i < batang.Points.Count; i++)
+            {
+                var p = batang.Points[i];
+                p.Color = (i == batang.Points.Count - 1) ? navy : aksen;
+                p.Label = (p.YValues[0] / 1000000).ToString("0.##", id) + " jt";
+                p.LabelForeColor = teks;
+            }
+
+            // diagram lingkaran
+            foreach (var chart in new[] { chartKamar, chartTagihan })
+            {
+                var s = chart.Series[0];
+                s.ChartType = SeriesChartType.Doughnut;
+                s["DoughnutRadius"] = "45";
+                s["PieStartAngle"] = "270";
+                chart.Legends[0].Docking = Docking.Bottom;
+                chart.Legends[0].Alignment = StringAlignment.Center;
+
+                foreach (var p in s.Points)
+                {
+                    string nama = p.AxisLabel + p.LegendText;
+                    bool terang = nama.Contains("Kosong") || nama.Contains("Belum");
+                    p.Color = terang ? aksen : navy;
+                    p.LabelForeColor = terang ? teks : Color.White;
+                }
+            }
         }
 
         private object SkalarAman(SQLiteConnection conn, string sql, params SQLiteParameter[] prms)
@@ -335,6 +383,11 @@ namespace KosMate_v2
         private void btnLaporan_Click(object sender, EventArgs e)
         {
             LoadUserControl(new UserControlLaporanKeuangan(), btnLaporan);
+        }
+
+        private void btnKamar_Click_1(object sender, EventArgs e)
+        {
+
         }
     }
 }

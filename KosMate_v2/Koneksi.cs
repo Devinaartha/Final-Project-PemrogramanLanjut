@@ -15,7 +15,7 @@ namespace KosMate_v2
         {
             get
             {
-                string dbPath = @"D:\PROJECT\PROJECT 4\Database\PengelolaanKos.db";
+                string dbPath = @"D:\KOSSS\Pemrograman Lanjut\Database\PengelolaanKos.db";
                 return $"Data Source={dbPath};Version=3;Foreign Keys=True;";
             }
         }

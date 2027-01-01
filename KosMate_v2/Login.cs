@@ -78,20 +78,24 @@ namespace KosMate_v2
         // Menggambar ikon rumah di panel kiri
         private void pnlKiri_Paint(object sender, PaintEventArgs e)
         {
-            e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
-            using (var teal = new System.Drawing.SolidBrush(System.Drawing.Color.Teal))
+            var g = e.Graphics;
+            g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+
+            using (var aksen = new SolidBrush(Color.FromArgb(14, 165, 233)))
             {
-                e.Graphics.FillEllipse(teal, 56, 188, 103, 103);
+                // lingkaran
+                g.FillEllipse(aksen, 56, 188, 104, 104);
+
+                // atap dan badan rumah
+                g.FillPolygon(Brushes.White, new[]
+                {
+                    new Point(108, 218), new Point(133, 240), new Point(83, 240)
+                });
+                g.FillRectangle(Brushes.White, 91, 239, 34, 23);
+
+                // pintu
+                g.FillRectangle(aksen, 102, 246, 12, 16);
             }
-            e.Graphics.FillPolygon(System.Drawing.Brushes.White, new[]
-            {
-                new System.Drawing.Point(108, 218), new System.Drawing.Point(84, 238),
-                new System.Drawing.Point(91, 238), new System.Drawing.Point(91, 261),
-                new System.Drawing.Point(103, 261), new System.Drawing.Point(103, 247),
-                new System.Drawing.Point(113, 247), new System.Drawing.Point(113, 261),
-                new System.Drawing.Point(125, 261), new System.Drawing.Point(125, 238),
-                new System.Drawing.Point(132, 238)
-            });
         }
 
         private void chkTampil_CheckedChanged(object sender, EventArgs e)

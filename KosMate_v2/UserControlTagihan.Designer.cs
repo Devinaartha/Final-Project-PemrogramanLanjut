@@ -41,7 +41,6 @@
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle18 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle19 = new System.Windows.Forms.DataGridViewCellStyle();
             this.pnlHeader = new Guna.UI2.WinForms.Guna2Panel();
-            this.incHeader = new FontAwesome.Sharp.IconPictureBox();
             this.lblSubJudul = new Guna.UI2.WinForms.Guna2HtmlLabel();
             this.lblJudul = new Guna.UI2.WinForms.Guna2HtmlLabel();
             this.pnlPenghuniKeluar = new Guna.UI2.WinForms.Guna2Panel();
@@ -73,7 +72,6 @@
             this.lblJumlahTagihan = new Guna.UI2.WinForms.Guna2HtmlLabel();
             this.lblNominalTotal = new Guna.UI2.WinForms.Guna2HtmlLabel();
             this.pnlHeader.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.incHeader)).BeginInit();
             this.pnlPenghuniKeluar.SuspendLayout();
             this.pnlPenghuniAktif.SuspendLayout();
             this.pnlTotalPenghuni.SuspendLayout();
@@ -83,34 +81,20 @@
             // pnlHeader
             // 
             this.pnlHeader.BackColor = System.Drawing.Color.Transparent;
-            this.pnlHeader.Controls.Add(this.incHeader);
             this.pnlHeader.Controls.Add(this.lblSubJudul);
             this.pnlHeader.Controls.Add(this.lblJudul);
             this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
-            this.pnlHeader.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+            this.pnlHeader.FillColor = System.Drawing.Color.FromArgb(241, 245, 249);
             this.pnlHeader.Location = new System.Drawing.Point(0, 0);
             this.pnlHeader.Name = "pnlHeader";
-            this.pnlHeader.Size = new System.Drawing.Size(1100, 80);
+            this.pnlHeader.Size = new System.Drawing.Size(904, 80);
             this.pnlHeader.TabIndex = 16;
-            // 
-            // incHeader
-            // 
-            this.incHeader.BackColor = System.Drawing.Color.Transparent;
-            this.incHeader.IconChar = FontAwesome.Sharp.IconChar.House;
-            this.incHeader.IconColor = System.Drawing.Color.White;
-            this.incHeader.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.incHeader.IconSize = 39;
-            this.incHeader.Location = new System.Drawing.Point(18, 12);
-            this.incHeader.Name = "incHeader";
-            this.incHeader.Size = new System.Drawing.Size(43, 39);
-            this.incHeader.TabIndex = 2;
-            this.incHeader.TabStop = false;
             // 
             // lblSubJudul
             // 
             this.lblSubJudul.BackColor = System.Drawing.Color.Transparent;
             this.lblSubJudul.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.lblSubJudul.ForeColor = System.Drawing.Color.PaleTurquoise;
+            this.lblSubJudul.ForeColor = System.Drawing.Color.FromArgb(71, 85, 105);
             this.lblSubJudul.Location = new System.Drawing.Point(18, 52);
             this.lblSubJudul.Name = "lblSubJudul";
             this.lblSubJudul.Size = new System.Drawing.Size(290, 25);
@@ -121,8 +105,8 @@
             // 
             this.lblJudul.BackColor = System.Drawing.Color.Transparent;
             this.lblJudul.Font = new System.Drawing.Font("Segoe UI", 16.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblJudul.ForeColor = System.Drawing.Color.White;
-            this.lblJudul.Location = new System.Drawing.Point(67, 12);
+            this.lblJudul.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+            this.lblJudul.Location = new System.Drawing.Point(18, 12);
             this.lblJudul.Name = "lblJudul";
             this.lblJudul.Size = new System.Drawing.Size(228, 39);
             this.lblJudul.TabIndex = 0;
@@ -131,15 +115,13 @@
             // pnlPenghuniKeluar
             // 
             this.pnlPenghuniKeluar.BackColor = System.Drawing.Color.Transparent;
-            this.pnlPenghuniKeluar.BorderColor = System.Drawing.Color.DimGray;
+            this.pnlPenghuniKeluar.BorderColor = System.Drawing.Color.FromArgb(220, 229, 238);
             this.pnlPenghuniKeluar.BorderRadius = 12;
             this.pnlPenghuniKeluar.BorderThickness = 1;
             this.pnlPenghuniKeluar.Controls.Add(this.guna2CircleButton4);
             this.pnlPenghuniKeluar.Controls.Add(this.lblBelumLunas);
             this.pnlPenghuniKeluar.Controls.Add(this.lblBelumLunasKos);
-            this.pnlPenghuniKeluar.CustomBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))));
-            this.pnlPenghuniKeluar.CustomBorderThickness = new System.Windows.Forms.Padding(6, 0, 0, 0);
-            this.pnlPenghuniKeluar.FillColor = System.Drawing.Color.Black;
+            this.pnlPenghuniKeluar.FillColor = System.Drawing.Color.White;
             this.pnlPenghuniKeluar.Location = new System.Drawing.Point(606, 100);
             this.pnlPenghuniKeluar.Name = "pnlPenghuniKeluar";
             this.pnlPenghuniKeluar.Size = new System.Drawing.Size(270, 90);
@@ -152,17 +134,17 @@
             this.guna2CircleButton4.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
             this.guna2CircleButton4.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
             this.guna2CircleButton4.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.guna2CircleButton4.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(192)))));
+            this.guna2CircleButton4.FillColor = System.Drawing.Color.FromArgb(186, 230, 253);
             this.guna2CircleButton4.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.guna2CircleButton4.ForeColor = System.Drawing.Color.White;
-            this.guna2CircleButton4.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.guna2CircleButton4.HoverState.FillColor = System.Drawing.Color.FromArgb(186, 230, 253);
             this.guna2CircleButton4.Image = ((System.Drawing.Image)(resources.GetObject("guna2CircleButton4.Image")));
-            this.guna2CircleButton4.ImageSize = new System.Drawing.Size(30, 30);
-            this.guna2CircleButton4.Location = new System.Drawing.Point(28, 3);
+            this.guna2CircleButton4.ImageSize = new System.Drawing.Size(26, 26);
+            this.guna2CircleButton4.Location = new System.Drawing.Point(20, 21);
             this.guna2CircleButton4.Name = "guna2CircleButton4";
-            this.guna2CircleButton4.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.guna2CircleButton4.PressedColor = System.Drawing.Color.FromArgb(125, 211, 252);
             this.guna2CircleButton4.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;
-            this.guna2CircleButton4.Size = new System.Drawing.Size(66, 84);
+            this.guna2CircleButton4.Size = new System.Drawing.Size(48, 48);
             this.guna2CircleButton4.TabIndex = 28;
             this.guna2CircleButton4.TabStop = false;
             // 
@@ -170,7 +152,7 @@
             // 
             this.lblBelumLunas.BackColor = System.Drawing.Color.Transparent;
             this.lblBelumLunas.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblBelumLunas.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            this.lblBelumLunas.ForeColor = System.Drawing.Color.FromArgb(71, 85, 105);
             this.lblBelumLunas.Location = new System.Drawing.Point(100, 12);
             this.lblBelumLunas.Name = "lblBelumLunas";
             this.lblBelumLunas.Size = new System.Drawing.Size(86, 22);
@@ -181,7 +163,7 @@
             // 
             this.lblBelumLunasKos.BackColor = System.Drawing.Color.Transparent;
             this.lblBelumLunasKos.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
-            this.lblBelumLunasKos.ForeColor = System.Drawing.Color.White;
+            this.lblBelumLunasKos.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblBelumLunasKos.Location = new System.Drawing.Point(100, 30);
             this.lblBelumLunasKos.Name = "lblBelumLunasKos";
             this.lblBelumLunasKos.Size = new System.Drawing.Size(22, 47);
@@ -191,15 +173,13 @@
             // pnlPenghuniAktif
             // 
             this.pnlPenghuniAktif.BackColor = System.Drawing.Color.Transparent;
-            this.pnlPenghuniAktif.BorderColor = System.Drawing.Color.DimGray;
+            this.pnlPenghuniAktif.BorderColor = System.Drawing.Color.FromArgb(220, 229, 238);
             this.pnlPenghuniAktif.BorderRadius = 12;
             this.pnlPenghuniAktif.BorderThickness = 1;
             this.pnlPenghuniAktif.Controls.Add(this.guna2CircleButton3);
             this.pnlPenghuniAktif.Controls.Add(this.lblTagihanLunas);
             this.pnlPenghuniAktif.Controls.Add(this.lblSudahLunasKos);
-            this.pnlPenghuniAktif.CustomBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(255)))), ((int)(((byte)(128)))));
-            this.pnlPenghuniAktif.CustomBorderThickness = new System.Windows.Forms.Padding(6, 0, 0, 0);
-            this.pnlPenghuniAktif.FillColor = System.Drawing.Color.Black;
+            this.pnlPenghuniAktif.FillColor = System.Drawing.Color.White;
             this.pnlPenghuniAktif.Location = new System.Drawing.Point(313, 100);
             this.pnlPenghuniAktif.Name = "pnlPenghuniAktif";
             this.pnlPenghuniAktif.Size = new System.Drawing.Size(270, 90);
@@ -212,17 +192,17 @@
             this.guna2CircleButton3.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
             this.guna2CircleButton3.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
             this.guna2CircleButton3.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.guna2CircleButton3.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
+            this.guna2CircleButton3.FillColor = System.Drawing.Color.FromArgb(186, 230, 253);
             this.guna2CircleButton3.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.guna2CircleButton3.ForeColor = System.Drawing.Color.White;
-            this.guna2CircleButton3.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.guna2CircleButton3.HoverState.FillColor = System.Drawing.Color.FromArgb(186, 230, 253);
             this.guna2CircleButton3.Image = ((System.Drawing.Image)(resources.GetObject("guna2CircleButton3.Image")));
-            this.guna2CircleButton3.ImageSize = new System.Drawing.Size(30, 30);
-            this.guna2CircleButton3.Location = new System.Drawing.Point(28, 3);
+            this.guna2CircleButton3.ImageSize = new System.Drawing.Size(26, 26);
+            this.guna2CircleButton3.Location = new System.Drawing.Point(20, 21);
             this.guna2CircleButton3.Name = "guna2CircleButton3";
-            this.guna2CircleButton3.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.guna2CircleButton3.PressedColor = System.Drawing.Color.FromArgb(125, 211, 252);
             this.guna2CircleButton3.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;
-            this.guna2CircleButton3.Size = new System.Drawing.Size(66, 84);
+            this.guna2CircleButton3.Size = new System.Drawing.Size(48, 48);
             this.guna2CircleButton3.TabIndex = 28;
             this.guna2CircleButton3.TabStop = false;
             // 
@@ -230,7 +210,7 @@
             // 
             this.lblTagihanLunas.BackColor = System.Drawing.Color.Transparent;
             this.lblTagihanLunas.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTagihanLunas.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            this.lblTagihanLunas.ForeColor = System.Drawing.Color.FromArgb(71, 85, 105);
             this.lblTagihanLunas.Location = new System.Drawing.Point(100, 12);
             this.lblTagihanLunas.Name = "lblTagihanLunas";
             this.lblTagihanLunas.Size = new System.Drawing.Size(85, 22);
@@ -241,7 +221,7 @@
             // 
             this.lblSudahLunasKos.BackColor = System.Drawing.Color.Transparent;
             this.lblSudahLunasKos.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
-            this.lblSudahLunasKos.ForeColor = System.Drawing.Color.White;
+            this.lblSudahLunasKos.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblSudahLunasKos.Location = new System.Drawing.Point(100, 30);
             this.lblSudahLunasKos.Name = "lblSudahLunasKos";
             this.lblSudahLunasKos.Size = new System.Drawing.Size(41, 47);
@@ -251,15 +231,13 @@
             // pnlTotalPenghuni
             // 
             this.pnlTotalPenghuni.BackColor = System.Drawing.Color.Transparent;
-            this.pnlTotalPenghuni.BorderColor = System.Drawing.Color.DimGray;
+            this.pnlTotalPenghuni.BorderColor = System.Drawing.Color.FromArgb(12, 74, 110);
             this.pnlTotalPenghuni.BorderRadius = 12;
             this.pnlTotalPenghuni.BorderThickness = 1;
             this.pnlTotalPenghuni.Controls.Add(this.picTotalPenghuni);
             this.pnlTotalPenghuni.Controls.Add(this.lblTotalTagihan);
             this.pnlTotalPenghuni.Controls.Add(this.lblTotalTagihanKos);
-            this.pnlTotalPenghuni.CustomBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(255)))));
-            this.pnlTotalPenghuni.CustomBorderThickness = new System.Windows.Forms.Padding(6, 0, 0, 0);
-            this.pnlTotalPenghuni.FillColor = System.Drawing.Color.Black;
+            this.pnlTotalPenghuni.FillColor = System.Drawing.Color.FromArgb(12, 74, 110);
             this.pnlTotalPenghuni.Location = new System.Drawing.Point(20, 100);
             this.pnlTotalPenghuni.Name = "pnlTotalPenghuni";
             this.pnlTotalPenghuni.Size = new System.Drawing.Size(270, 90);
@@ -272,17 +250,17 @@
             this.picTotalPenghuni.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
             this.picTotalPenghuni.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
             this.picTotalPenghuni.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.picTotalPenghuni.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(255)))));
+            this.picTotalPenghuni.FillColor = System.Drawing.Color.FromArgb(186, 230, 253);
             this.picTotalPenghuni.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.picTotalPenghuni.ForeColor = System.Drawing.Color.White;
-            this.picTotalPenghuni.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.picTotalPenghuni.HoverState.FillColor = System.Drawing.Color.FromArgb(186, 230, 253);
             this.picTotalPenghuni.Image = ((System.Drawing.Image)(resources.GetObject("picTotalPenghuni.Image")));
-            this.picTotalPenghuni.ImageSize = new System.Drawing.Size(40, 40);
-            this.picTotalPenghuni.Location = new System.Drawing.Point(28, 3);
+            this.picTotalPenghuni.ImageSize = new System.Drawing.Size(26, 26);
+            this.picTotalPenghuni.Location = new System.Drawing.Point(20, 21);
             this.picTotalPenghuni.Name = "picTotalPenghuni";
-            this.picTotalPenghuni.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.picTotalPenghuni.PressedColor = System.Drawing.Color.FromArgb(125, 211, 252);
             this.picTotalPenghuni.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;
-            this.picTotalPenghuni.Size = new System.Drawing.Size(66, 84);
+            this.picTotalPenghuni.Size = new System.Drawing.Size(48, 48);
             this.picTotalPenghuni.TabIndex = 28;
             this.picTotalPenghuni.TabStop = false;
             // 
@@ -290,7 +268,7 @@
             // 
             this.lblTotalTagihan.BackColor = System.Drawing.Color.Transparent;
             this.lblTotalTagihan.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTotalTagihan.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            this.lblTotalTagihan.ForeColor = System.Drawing.Color.FromArgb(186, 230, 253);
             this.lblTotalTagihan.Location = new System.Drawing.Point(100, 12);
             this.lblTotalTagihan.Name = "lblTotalTagihan";
             this.lblTotalTagihan.Size = new System.Drawing.Size(94, 22);
@@ -311,22 +289,22 @@
             // cmbListStatus
             // 
             this.cmbListStatus.BackColor = System.Drawing.Color.Transparent;
-            this.cmbListStatus.BorderColor = System.Drawing.Color.DimGray;
+            this.cmbListStatus.BorderColor = System.Drawing.Color.FromArgb(203, 213, 225);
             this.cmbListStatus.BorderRadius = 12;
             this.cmbListStatus.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
             this.cmbListStatus.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmbListStatus.FillColor = System.Drawing.Color.Black;
-            this.cmbListStatus.FocusedColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(255)))));
-            this.cmbListStatus.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(255)))));
+            this.cmbListStatus.FillColor = System.Drawing.Color.White;
+            this.cmbListStatus.FocusedColor = System.Drawing.Color.FromArgb(14, 165, 233);
+            this.cmbListStatus.FocusedState.BorderColor = System.Drawing.Color.FromArgb(14, 165, 233);
             this.cmbListStatus.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.cmbListStatus.ForeColor = System.Drawing.Color.White;
-            this.cmbListStatus.HoverState.BorderColor = System.Drawing.Color.Gray;
+            this.cmbListStatus.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+            this.cmbListStatus.HoverState.BorderColor = System.Drawing.Color.FromArgb(14, 165, 233);
             this.cmbListStatus.ItemHeight = 30;
             this.cmbListStatus.Items.AddRange(new object[] {
             "Semua tagihan",
             "Lunas",
             "Belum lunas"});
-            this.cmbListStatus.ItemsAppearance.ForeColor = System.Drawing.Color.White;
+            this.cmbListStatus.ItemsAppearance.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.cmbListStatus.Location = new System.Drawing.Point(632, 205);
             this.cmbListStatus.Name = "cmbListStatus";
             this.cmbListStatus.Size = new System.Drawing.Size(252, 36);
@@ -335,7 +313,7 @@
             // 
             // txtCari
             // 
-            this.txtCari.BorderColor = System.Drawing.Color.Gray;
+            this.txtCari.BorderColor = System.Drawing.Color.FromArgb(203, 213, 225);
             this.txtCari.BorderRadius = 12;
             this.txtCari.Cursor = System.Windows.Forms.Cursors.IBeam;
             this.txtCari.DefaultText = "";
@@ -343,15 +321,16 @@
             this.txtCari.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(226)))), ((int)(((byte)(226)))));
             this.txtCari.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
             this.txtCari.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
-            this.txtCari.FillColor = System.Drawing.Color.Black;
-            this.txtCari.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(255)))));
+            this.txtCari.FillColor = System.Drawing.Color.White;
+            this.txtCari.FocusedState.BorderColor = System.Drawing.Color.FromArgb(14, 165, 233);
             this.txtCari.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.txtCari.ForeColor = System.Drawing.Color.White;
-            this.txtCari.HoverState.BorderColor = System.Drawing.Color.Gray;
+            this.txtCari.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+            this.txtCari.HoverState.BorderColor = System.Drawing.Color.FromArgb(14, 165, 233);
             this.txtCari.IconLeft = ((System.Drawing.Image)(resources.GetObject("txtCari.IconLeft")));
             this.txtCari.Location = new System.Drawing.Point(20, 205);
             this.txtCari.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.txtCari.Name = "txtCari";
+            this.txtCari.PlaceholderForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
             this.txtCari.PlaceholderText = "Cari nama atau kamar";
             this.txtCari.SelectedText = "";
             this.txtCari.Size = new System.Drawing.Size(600, 36);
@@ -364,10 +343,10 @@
             this.btnTandaiLunas.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
             this.btnTandaiLunas.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
             this.btnTandaiLunas.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnTandaiLunas.FillColor = System.Drawing.Color.DodgerBlue;
+            this.btnTandaiLunas.FillColor = System.Drawing.Color.FromArgb(14, 165, 233);
             this.btnTandaiLunas.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnTandaiLunas.ForeColor = System.Drawing.Color.White;
-            this.btnTandaiLunas.HoverState.FillColor = System.Drawing.Color.RoyalBlue;
+            this.btnTandaiLunas.HoverState.FillColor = System.Drawing.Color.FromArgb(2, 132, 199);
             this.btnTandaiLunas.Image = ((System.Drawing.Image)(resources.GetObject("btnTandaiLunas.Image")));
             this.btnTandaiLunas.Location = new System.Drawing.Point(206, 252);
             this.btnTandaiLunas.Name = "btnTandaiLunas";
@@ -382,10 +361,10 @@
             this.btnTambah.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
             this.btnTambah.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
             this.btnTambah.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnTambah.FillColor = System.Drawing.Color.Green;
+            this.btnTambah.FillColor = System.Drawing.Color.FromArgb(12, 74, 110);
             this.btnTambah.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnTambah.ForeColor = System.Drawing.Color.White;
-            this.btnTambah.HoverState.FillColor = System.Drawing.Color.DarkGreen;
+            this.btnTambah.HoverState.FillColor = System.Drawing.Color.FromArgb(7, 89, 133);
             this.btnTambah.Image = ((System.Drawing.Image)(resources.GetObject("btnTambah.Image")));
             this.btnTambah.Location = new System.Drawing.Point(20, 252);
             this.btnTambah.Name = "btnTambah";
@@ -401,10 +380,10 @@
             this.btnHapus.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
             this.btnHapus.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
             this.btnHapus.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnHapus.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.btnHapus.FillColor = System.Drawing.Color.FromArgb(220, 38, 38);
             this.btnHapus.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnHapus.ForeColor = System.Drawing.Color.White;
-            this.btnHapus.HoverState.FillColor = System.Drawing.Color.Maroon;
+            this.btnHapus.HoverState.FillColor = System.Drawing.Color.FromArgb(185, 28, 28);
             this.btnHapus.Image = ((System.Drawing.Image)(resources.GetObject("btnHapus.Image")));
             this.btnHapus.Location = new System.Drawing.Point(374, 252);
             this.btnHapus.Name = "btnHapus";
@@ -416,19 +395,19 @@
             // 
             this.dgvTagihan.AllowUserToAddRows = false;
             this.dgvTagihan.AllowUserToDeleteRows = false;
-            dataGridViewCellStyle11.BackColor = System.Drawing.Color.DarkSlateGray;
-            dataGridViewCellStyle11.ForeColor = System.Drawing.Color.Gainsboro;
+            dataGridViewCellStyle11.BackColor = System.Drawing.Color.FromArgb(240, 249, 255);
+            dataGridViewCellStyle11.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.dgvTagihan.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle11;
-            this.dgvTagihan.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.dgvTagihan.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.dgvTagihan.BackgroundColor = System.Drawing.Color.Black;
+            this.dgvTagihan.BackgroundColor = System.Drawing.Color.White;
             dataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle12.BackColor = System.Drawing.Color.Teal;
+            dataGridViewCellStyle12.BackColor = System.Drawing.Color.FromArgb(186, 230, 253);
             dataGridViewCellStyle12.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle12.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle12.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle12.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle12.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+            dataGridViewCellStyle12.SelectionBackColor = System.Drawing.Color.FromArgb(186, 230, 253);
+            dataGridViewCellStyle12.SelectionForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             dataGridViewCellStyle12.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
             this.dgvTagihan.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle12;
             this.dgvTagihan.ColumnHeadersHeight = 40;
@@ -442,15 +421,15 @@
             this.colJumlahTagihan,
             this.colAksi});
             dataGridViewCellStyle20.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle20.BackColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle20.BackColor = System.Drawing.Color.White;
             dataGridViewCellStyle20.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle20.ForeColor = System.Drawing.Color.Gainsboro;
-            dataGridViewCellStyle20.SelectionBackColor = System.Drawing.Color.MidnightBlue;
-            dataGridViewCellStyle20.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle20.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+            dataGridViewCellStyle20.SelectionBackColor = System.Drawing.Color.FromArgb(125, 211, 252);
+            dataGridViewCellStyle20.SelectionForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             dataGridViewCellStyle20.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
             this.dgvTagihan.DefaultCellStyle = dataGridViewCellStyle20;
             this.dgvTagihan.Enabled = false;
-            this.dgvTagihan.GridColor = System.Drawing.Color.DarkSlateGray;
+            this.dgvTagihan.GridColor = System.Drawing.Color.FromArgb(226, 232, 240);
             this.dgvTagihan.Location = new System.Drawing.Point(20, 300);
             this.dgvTagihan.Name = "dgvTagihan";
             this.dgvTagihan.ReadOnly = true;
@@ -459,21 +438,21 @@
             this.dgvTagihan.RowTemplate.Height = 36;
             this.dgvTagihan.Size = new System.Drawing.Size(864, 340);
             this.dgvTagihan.TabIndex = 39;
-            this.dgvTagihan.Theme = Guna.UI2.WinForms.Enums.DataGridViewPresetThemes.Teal;
-            this.dgvTagihan.ThemeStyle.AlternatingRowsStyle.BackColor = System.Drawing.Color.DarkSlateGray;
-            this.dgvTagihan.ThemeStyle.AlternatingRowsStyle.ForeColor = System.Drawing.Color.Gainsboro;
-            this.dgvTagihan.ThemeStyle.BackColor = System.Drawing.Color.Black;
-            this.dgvTagihan.ThemeStyle.GridColor = System.Drawing.Color.DarkSlateGray;
-            this.dgvTagihan.ThemeStyle.HeaderStyle.BackColor = System.Drawing.Color.Teal;
+            this.dgvTagihan.ThemeStyle.AlternatingRowsStyle.BackColor = System.Drawing.Color.FromArgb(240, 249, 255);
+            this.dgvTagihan.ThemeStyle.AlternatingRowsStyle.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+            this.dgvTagihan.ThemeStyle.BackColor = System.Drawing.Color.White;
+            this.dgvTagihan.ThemeStyle.GridColor = System.Drawing.Color.FromArgb(226, 232, 240);
+            this.dgvTagihan.ThemeStyle.HeaderStyle.BackColor = System.Drawing.Color.FromArgb(186, 230, 253);
+            this.dgvTagihan.ThemeStyle.HeaderStyle.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.dgvTagihan.ThemeStyle.HeaderStyle.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dgvTagihan.ThemeStyle.HeaderStyle.Height = 40;
             this.dgvTagihan.ThemeStyle.ReadOnly = true;
-            this.dgvTagihan.ThemeStyle.RowsStyle.BackColor = System.Drawing.Color.Black;
+            this.dgvTagihan.ThemeStyle.RowsStyle.BackColor = System.Drawing.Color.White;
             this.dgvTagihan.ThemeStyle.RowsStyle.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvTagihan.ThemeStyle.RowsStyle.ForeColor = System.Drawing.Color.Gainsboro;
+            this.dgvTagihan.ThemeStyle.RowsStyle.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.dgvTagihan.ThemeStyle.RowsStyle.Height = 36;
-            this.dgvTagihan.ThemeStyle.RowsStyle.SelectionBackColor = System.Drawing.Color.MidnightBlue;
-            this.dgvTagihan.ThemeStyle.RowsStyle.SelectionForeColor = System.Drawing.Color.White;
+            this.dgvTagihan.ThemeStyle.RowsStyle.SelectionBackColor = System.Drawing.Color.FromArgb(125, 211, 252);
+            this.dgvTagihan.ThemeStyle.RowsStyle.SelectionForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.dgvTagihan.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvTagihan_CellContentClick);
             // 
             // colNo
@@ -549,7 +528,7 @@
             // colAksi
             // 
             dataGridViewCellStyle19.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle19.BackColor = System.Drawing.Color.Teal;
+            dataGridViewCellStyle19.BackColor = System.Drawing.Color.FromArgb(12, 74, 110);
             dataGridViewCellStyle19.ForeColor = System.Drawing.Color.White;
             this.colAksi.DefaultCellStyle = dataGridViewCellStyle19;
             this.colAksi.FillWeight = 70F;
@@ -571,7 +550,7 @@
             // 
             this.lblJumlahTagihan.BackColor = System.Drawing.Color.Transparent;
             this.lblJumlahTagihan.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblJumlahTagihan.ForeColor = System.Drawing.Color.Silver;
+            this.lblJumlahTagihan.ForeColor = System.Drawing.Color.FromArgb(71, 85, 105);
             this.lblJumlahTagihan.Location = new System.Drawing.Point(18, 646);
             this.lblJumlahTagihan.Name = "lblJumlahTagihan";
             this.lblJumlahTagihan.Size = new System.Drawing.Size(178, 22);
@@ -582,7 +561,7 @@
             // 
             this.lblNominalTotal.BackColor = System.Drawing.Color.Transparent;
             this.lblNominalTotal.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblNominalTotal.ForeColor = System.Drawing.Color.White;
+            this.lblNominalTotal.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblNominalTotal.Location = new System.Drawing.Point(202, 646);
             this.lblNominalTotal.Name = "lblNominalTotal";
             this.lblNominalTotal.Size = new System.Drawing.Size(22, 22);
@@ -593,7 +572,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
-            this.BackColor = System.Drawing.Color.Black;
+            this.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
             this.Controls.Add(this.lblNominalTotal);
             this.Controls.Add(this.lblJumlahTagihan);
             this.Controls.Add(this.dgvTagihan);
@@ -607,11 +586,10 @@
             this.Controls.Add(this.pnlTotalPenghuni);
             this.Controls.Add(this.pnlHeader);
             this.Name = "UserControlTagihan";
-            this.Size = new System.Drawing.Size(1100, 700);
+            this.Size = new System.Drawing.Size(904, 690);
             this.Load += new System.EventHandler(this.UserControlTagihan_Load);
             this.pnlHeader.ResumeLayout(false);
             this.pnlHeader.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.incHeader)).EndInit();
             this.pnlPenghuniKeluar.ResumeLayout(false);
             this.pnlPenghuniKeluar.PerformLayout();
             this.pnlPenghuniAktif.ResumeLayout(false);
@@ -627,7 +605,6 @@
         #endregion
 
         private Guna.UI2.WinForms.Guna2Panel pnlHeader;
-        private FontAwesome.Sharp.IconPictureBox incHeader;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblSubJudul;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblJudul;
         private Guna.UI2.WinForms.Guna2Panel pnlPenghuniKeluar;

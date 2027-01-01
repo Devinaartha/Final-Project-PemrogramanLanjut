@@ -31,13 +31,14 @@ namespace KosMate_v2
 
         private Font _fMerek, _fJudul, _fKecil, _fTabel, _fTabelB, _fNilai;
 
-        // Warna
-        private static readonly Color Tosca = Color.FromArgb(15, 118, 110);
-        private static readonly Color TeksGelap = Color.FromArgb(31, 41, 55);
-        private static readonly Color TeksRedup = Color.FromArgb(107, 114, 128);
-        private static readonly Color GarisTipis = Color.FromArgb(221, 231, 228);
-        private static readonly Color Zebra = Color.FromArgb(240, 247, 245);
-        private static readonly Color Hijau = Color.FromArgb(22, 163, 74);
+        // Warna (palet Ocean Blue)
+        private static readonly Color BiruTua = Color.FromArgb(12, 74, 110);
+        private static readonly Color TeksGelap = Color.FromArgb(15, 23, 42);
+        private static readonly Color TeksRedup = Color.FromArgb(100, 116, 139);
+        private static readonly Color GarisTipis = Color.FromArgb(220, 229, 238);
+        private static readonly Color Zebra = Color.FromArgb(240, 249, 255);
+        private static readonly Color BiruMuda = Color.FromArgb(186, 230, 253);
+        private static readonly Color Biru = Color.FromArgb(3, 105, 161);
         private static readonly Color Merah = Color.FromArgb(220, 38, 38);
 
         // Kolom tabel: No, Bulan, Tagihan, Dibayar, Sisa
@@ -62,7 +63,7 @@ namespace KosMate_v2
             using (PrintDocument doc = new PrintDocument())
             using (PrintPreviewDialog dlg = new PrintPreviewDialog())
             {
-                doc.DocumentName = "Laporan Keuangan Kos KataKita";
+                doc.DocumentName = "Laporan Keuangan Kos Samudra";
                 doc.DefaultPageSettings.Margins = new Margins(70, 70, 70, 70);
                 doc.BeginPrint += MulaiCetak;
                 doc.EndPrint += SelesaiCetak;
@@ -141,14 +142,14 @@ namespace KosMate_v2
             // ================= KEPALA LAPORAN =================
             if (_halaman == 1)
             {
-                Teks(g, "Kos KataKita", _fMerek, Tosca, kiri, y, lebar * 0.6f, 36, StringAlignment.Near);
+                Teks(g, "Kos Samudra", _fMerek, BiruTua, kiri, y, lebar * 0.6f, 36, StringAlignment.Near);
                 Teks(g, "Laporan Keuangan", _fJudul, TeksGelap, kiri, y + 36, lebar * 0.6f, 24, StringAlignment.Near);
                 Teks(g, "Periode: " + _periode, _fKecil, TeksRedup, kiri, y + 60, lebar * 0.6f, 20, StringAlignment.Near);
                 Teks(g, "Dicetak: " + DateTime.Now.ToString("dd MMMM yyyy", new System.Globalization.CultureInfo("id-ID")), _fKecil, TeksRedup,
                     kiri + lebar * 0.6f, y, lebar * 0.4f, 20, StringAlignment.Far);
 
                 y += 90;
-                Garis(g, Tosca, 3f, kiri, y, kiri + lebar, y);
+                Garis(g, BiruTua, 3f, kiri, y, kiri + lebar, y);
                 y += 18;
 
                 // ----- Kartu ringkasan -----
@@ -157,7 +158,7 @@ namespace KosMate_v2
                 float bh = 62f;
                 string[] label = { "Total Tagihan", "Total Pemasukan", "Sisa Tunggakan" };
                 decimal[] nilai = { tTagihan, tBayar, tSisa };
-                Color[] warna = { TeksGelap, Hijau, tSisa > 0 ? Merah : TeksGelap };
+                Color[] warna = { TeksGelap, Biru, tSisa > 0 ? Merah : TeksGelap };
 
                 for (int i = 0; i < 3; i++)
                 {
@@ -171,9 +172,9 @@ namespace KosMate_v2
             }
             else
             {
-                Teks(g, "Laporan Keuangan Kos KataKita (lanjutan)", _fJudul, Tosca, kiri, y, lebar, 26, StringAlignment.Near);
+                Teks(g, "Laporan Keuangan Kos Samudra (lanjutan)", _fJudul, BiruTua, kiri, y, lebar, 26, StringAlignment.Near);
                 y += 30;
-                Garis(g, Tosca, 2f, kiri, y, kiri + lebar, y);
+                Garis(g, BiruTua, 2f, kiri, y, kiri + lebar, y);
                 y += 14;
             }
 
@@ -182,7 +183,7 @@ namespace KosMate_v2
             kx[0] = kiri;
             for (int i = 0; i < Frak.Length; i++) kx[i + 1] = kx[i] + lebar * Frak[i];
 
-            Isi(g, Tosca, kiri, y, lebar, TinggiBaris);
+            Isi(g, BiruTua, kiri, y, lebar, TinggiBaris);
             for (int i = 0; i < Judul.Length; i++)
                 Teks(g, Judul[i], _fTabelB, Color.White, kx[i] + 8, y, kx[i + 1] - kx[i] - 16, TinggiBaris, Rata[i]);
             y += TinggiBaris;
@@ -226,11 +227,11 @@ namespace KosMate_v2
                 }
                 else if (!_totalSudah && y + TinggiBaris + 4 <= batas)
                 {
-                    Isi(g, Color.FromArgb(230, 244, 241), kiri, y, lebar, TinggiBaris + 2);
-                    Garis(g, Tosca, 2f, kiri, y, kiri + lebar, y);
+                    Isi(g, BiruMuda, kiri, y, lebar, TinggiBaris + 2);
+                    Garis(g, BiruTua, 2f, kiri, y, kiri + lebar, y);
                     Teks(g, "TOTAL", _fTabelB, TeksGelap, kx[0] + 8, y, kx[2] - kx[0] - 16, TinggiBaris + 2, StringAlignment.Near);
                     Teks(g, Koneksi.Rupiah(tTagihan), _fTabelB, TeksGelap, kx[2] + 8, y, kx[3] - kx[2] - 16, TinggiBaris + 2, StringAlignment.Far);
-                    Teks(g, Koneksi.Rupiah(tBayar), _fTabelB, Hijau, kx[3] + 8, y, kx[4] - kx[3] - 16, TinggiBaris + 2, StringAlignment.Far);
+                    Teks(g, Koneksi.Rupiah(tBayar), _fTabelB, BiruTua, kx[3] + 8, y, kx[4] - kx[3] - 16, TinggiBaris + 2, StringAlignment.Far);
                     Teks(g, Koneksi.Rupiah(tSisa), _fTabelB, tSisa > 0 ? Merah : TeksGelap, kx[4] + 8, y, kx[5] - kx[4] - 16, TinggiBaris + 2, StringAlignment.Far);
                     y += TinggiBaris + 2;
                     _totalSudah = true;
