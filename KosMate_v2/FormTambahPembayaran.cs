@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Data.SQLite;
 using System.Drawing;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -13,6 +14,7 @@ namespace KosMate_v2
 {
     public partial class FormTambahPembayaran : Form
     {
+        private static readonly CultureInfo Indonesia = new CultureInfo("id-ID");
         private int _idEdit = 0;       // 0 = mode Tambah, selain itu = id_pembayaran yang diubah
         private int _idTagihan = 0;    // tagihan yang sedang dipilih
         private decimal _sisa = 0;     // sisa tagihan yang masih harus dibayar
@@ -145,6 +147,17 @@ namespace KosMate_v2
             txtNominal.TextChanged += txtNominal_TextChanged;
         }
 
+        private static string FormatBulan(object val)
+        {
+            if (val == null || val == DBNull.Value) return "-";
+            string s = val.ToString().Trim();
+            string[] fmt = { "yyyy-MM", "yyyy-M", "MMMM yyyy", "MMM yyyy", "yyyy-MM-dd", "dd/MM/yyyy" };
+            if (DateTime.TryParseExact(s, fmt, Indonesia, DateTimeStyles.AllowWhiteSpaces, out DateTime d) ||
+                DateTime.TryParseExact(s, fmt, CultureInfo.InvariantCulture, DateTimeStyles.AllowWhiteSpaces, out d))
+                return Indonesia.TextInfo.ToTitleCase(d.ToString("MMMM yyyy", Indonesia));
+            return s;
+        }
+
         // Daftar bulan = tagihan penghuni yang belum lunas (plus tagihan yang sedang diedit)
         private void MuatBulan(int idPenghuni)
         {
@@ -159,7 +172,11 @@ namespace KosMate_v2
                 ORDER BY t.id_tagihan;",
                 Koneksi.P("@p", idPenghuni), Koneksi.P("@pay", _idEdit), Koneksi.P("@tag", _idTagihan));
 
-            cmbBulan.DisplayMember = "bulan_tagihan";
+            dt.Columns.Add("bulan_tampil", typeof(string));
+            foreach (DataRow row in dt.Rows)
+                row["bulan_tampil"] = FormatBulan(row["bulan_tagihan"]);
+
+            cmbBulan.DisplayMember = "bulan_tampil";
             cmbBulan.ValueMember = "id_tagihan";
             cmbBulan.DataSource = dt;
         }

@@ -66,7 +66,7 @@ namespace KosMate_v2
             {
                 Text = "Status penghuni",
                 AutoSize = true,
-                ForeColor = Color.Gainsboro,
+                ForeColor = Color.Black,
                 BackColor = Color.Transparent,
                 Font = cmbKamar.Font,
                 Location = new Point(cmbKamar.Right + 24, cmbKamar.Top - 26)
@@ -76,8 +76,8 @@ namespace KosMate_v2
             {
                 DropDownStyle = ComboBoxStyle.DropDownList,
                 FlatStyle = FlatStyle.Flat,
-                BackColor = Color.FromArgb(30, 30, 30),
-                ForeColor = Color.White,
+                BackColor = Color.White,
+                ForeColor = Color.Black,
                 Font = cmbKamar.Font,
                 Width = 150,
                 Location = new Point(cmbKamar.Right + 24, cmbKamar.Top)

@@ -22,13 +22,19 @@ namespace KosMate_v2
         public FormTambahKamar(int? idKamarEdit = null)
         {
             InitializeComponent();
+            rbKosong.Enabled = false;
+            rbTerisi.Enabled = false;
             _idKamarEdit = idKamarEdit;
 
             if (txtNomor != null)
             {
-                txtNomor.MaxLength = 4;
+                txtNomor.MaxLength = 3;
                 txtNomor.KeyPress += txtNomor_KeyPress;
             }
+
+            // Fasilitas boleh panjang (menimpa batas yang diatur di Designer)
+            if (txtFasilitas != null)
+                txtFasilitas.MaxLength = 200;
 
             BuatDropdownTipe();
         }
@@ -44,7 +50,7 @@ namespace KosMate_v2
                 BorderRadius = txtTipe.BorderRadius,
                 BorderColor = txtTipe.BorderColor,
                 FillColor = txtTipe.FillColor,
-                ForeColor = Color.White,
+                ForeColor = txtTipe.ForeColor,
                 Font = txtTipe.Font,
                 TabIndex = txtTipe.TabIndex
             };
@@ -114,10 +120,10 @@ namespace KosMate_v2
                 return;
             }
 
-            if (!Regex.IsMatch(nomor, @"^[A-Z]-(0[1-9]|10)$"))
+            if (!Regex.IsMatch(nomor, @"^[A-Z](0[1-9]|10)$"))
             {
                 MessageBox.Show(
-                    "Nomor kamar harus seperti A-01 sampai Z-10.",
+                    "Nomor kamar harus seperti A01 sampai Z10.",
                     "Validasi",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning);
@@ -194,11 +200,10 @@ namespace KosMate_v2
         {
             if (char.IsControl(e.KeyChar)) return; // Backspace, Ctrl+C, dll.
 
-            // Huruf kecil otomatis jadi besar; hanya A-Z, 0-9, dan tanda -
+            // Huruf kecil otomatis jadi besar; hanya A-Z dan 0-9
             e.KeyChar = char.ToUpper(e.KeyChar);
             bool boleh = (e.KeyChar >= 'A' && e.KeyChar <= 'Z')
-                      || (e.KeyChar >= '0' && e.KeyChar <= '9')
-                      || e.KeyChar == '-';
+                      || (e.KeyChar >= '0' && e.KeyChar <= '9');
 
             if (!boleh) e.Handled = true;
         }

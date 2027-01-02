@@ -251,6 +251,8 @@ namespace KosMate_v2
                         {
                             dgvTerbaru.Columns.Clear();
                             dgvTerbaru.DataSource = dt;
+                            dgvTerbaru.Columns["Nominal"].DefaultCellStyle.FormatProvider = new CultureInfo("id-ID");
+                            dgvTerbaru.Columns["Nominal"].DefaultCellStyle.Format = "'Rp '#,##0";
                         }
                     }
                 }
@@ -295,6 +297,11 @@ namespace KosMate_v2
             var batang = chartPendapatan.Series[0];
             batang.ChartType = SeriesChartType.Column;
             batang["PointWidth"] = "0.55";
+            double maxVal = batang.Points.Count > 0 ? batang.Points.Max(p => p.YValues[0]) : 0;
+            area.AxisY.Minimum = 0;
+            area.AxisY.Maximum = maxVal > 0 ? maxVal * 1.3 : 1;
+            batang.SmartLabelStyle.Enabled = false;
+
             var id = new CultureInfo("id-ID");
             for (int i = 0; i < batang.Points.Count; i++)
             {

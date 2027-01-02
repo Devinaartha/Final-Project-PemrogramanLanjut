@@ -14,7 +14,7 @@ namespace KosMate_v2
 {
     public partial class UserControlKamar : UserControl
     {
-        private Guna2Panel pnlToolbar, pnlTabel;
+        private Guna2Panel pnlTabel;
 
         public UserControlKamar()
         {
@@ -23,17 +23,6 @@ namespace KosMate_v2
 
             this.Load += (s, e) => LayoutKamar();
             this.SizeChanged += (s, e) => LayoutKamar();
-
-            // badge status "Terisi" (biru muda seperti target)
-            dgvKamar.CellFormatting += (s, e) =>
-            {
-                if (e.RowIndex >= 0 && dgvKamar.Columns[e.ColumnIndex] == colStatus
-                    && e.Value?.ToString() == "Terisi")
-                {
-                    e.CellStyle.BackColor = Color.FromArgb(219, 234, 254);
-                    e.CellStyle.ForeColor = Color.FromArgb(30, 64, 175);
-                }
-            };
 
             if (txtCari != null)
             {
@@ -47,12 +36,13 @@ namespace KosMate_v2
                 cmbListStatus.SelectedIndexChanged += cmbFilterStatus_SelectedIndexChanged;
             }
 
-            if (btnHapus != null) // Ganti btnHapus dengan nama tombol di Designer jika berbeda
+            if (btnHapus != null)
             {
                 btnHapus.Click -= btnHapusKamar_Click;
                 btnHapus.Click += btnHapusKamar_Click;
             }
         }
+
         private Guna2Panel MakeCard() => new Guna2Panel
         {
             FillColor = Color.White,
@@ -61,15 +51,13 @@ namespace KosMate_v2
             BorderRadius = 12,
             Anchor = AnchorStyles.Top | AnchorStyles.Left
         };
+
         private void BuildContainers()
         {
-            pnlToolbar = MakeCard();
             pnlTabel = MakeCard();
-            this.Controls.Add(pnlToolbar);
             this.Controls.Add(pnlTabel);
 
-            // pindahkan kontrol ke dalam kartu
-            pnlToolbar.Controls.AddRange(new Control[] { txtCari, cmbListStatus, btnTambah, btnUbah, btnHapus });
+            // pindahkan hanya kontrol tabel ke dalam kartu putih
             pnlTabel.Controls.AddRange(new Control[] { dgvKamar, lblJumlah, lblStatusTotal });
 
             // posisi diatur kode, jadi matikan anchor bawaan
@@ -82,12 +70,14 @@ namespace KosMate_v2
             dgvKamar.CellBorderStyle = DataGridViewCellBorderStyle.Single;
             dgvKamar.GridColor = Color.FromArgb(226, 232, 240);
         }
+
         private void LayoutKamar()
         {
-            if (pnlToolbar == null || ClientSize.Width < 300 || ClientSize.Height < 300) return;
+            if (pnlTabel == null || ClientSize.Width < 300 || ClientSize.Height < 300) return;
             SuspendLayout();
 
-            const int padX = 20, gap = 14, cardH = 90, top1 = 100, toolH = 56, foot = 36;
+            const int padX = 20, gap = 14, cardH = 90, top1 = 100, foot = 36;
+            const int gapRow = 10, gapBtn = 8, cmbW = 180;
             int w = ClientSize.Width - padX * 2;
 
             // ===== 3 kartu sama lebar =====
@@ -96,32 +86,39 @@ namespace KosMate_v2
             pnlKamarTerisi.SetBounds(padX + cw + gap, top1, cw, cardH);
             pnlKamarKosong.SetBounds(padX + (cw + gap) * 2, top1, w - (cw + gap) * 2, cardH);
 
-            // ===== Toolbar: search + filter kiri, tombol kanan =====
+            // ===== Toolbar 2 baris (tanpa kotak putih) =====
+            int row1H = Math.Max(txtCari.Height, cmbListStatus.Height);
+            int row2H = Math.Max(btnTambah.Height, Math.Max(btnUbah.Height, btnHapus.Height));
+            int toolH = row1H + gapRow + row2H;
+
             int topTool = top1 + cardH + gap;
-            pnlToolbar.SetBounds(padX, topTool, w, toolH);
 
-            txtCari.SetBounds(12, (toolH - txtCari.Height) / 2, 360, txtCari.Height);
-            cmbListStatus.SetBounds(txtCari.Right + 10, (toolH - cmbListStatus.Height) / 2, 180, cmbListStatus.Height);
+            // Baris 1: kolom cari (fleksibel) + dropdown status di kanan
+            int cariW = Math.Max(200, w - cmbW - 10);
+            txtCari.SetBounds(padX, topTool + (row1H - txtCari.Height) / 2, cariW, txtCari.Height);
+            cmbListStatus.SetBounds(txtCari.Right + 10, topTool + (row1H - cmbListStatus.Height) / 2, cmbW, cmbListStatus.Height);
 
-            int x = pnlToolbar.Width - 12;
-            foreach (var b in new[] { btnHapus, btnUbah, btnTambah })
+            // Baris 2: tombol Tambah, Ubah, Hapus di bawah kolom cari (rata kiri)
+            int row2Y = topTool + row1H + gapRow;
+            int btnX = padX;
+            foreach (var b in new[] { btnTambah, btnUbah, btnHapus })
             {
-                x -= b.Width;
-                b.Location = new Point(x, (toolH - b.Height) / 2);
-                x -= 8;
+                b.Location = new Point(btnX, row2Y + (row2H - b.Height) / 2);
+                btnX = b.Right + gapBtn;
             }
 
             // ===== Kartu tabel: isi sisa tinggi =====
             int topTabel = topTool + toolH + gap;
-            pnlTabel.SetBounds(padX, topTabel, w, ClientSize.Height - topTabel - padX);
+            int tabelH = Math.Max(120, ClientSize.Height - topTabel - padX);
+            pnlTabel.SetBounds(padX, topTabel, w, tabelH);
 
-            dgvKamar.SetBounds(10, 10, pnlTabel.Width - 20, pnlTabel.Height - 10 - foot);
-            lblJumlah.Location = new Point(14, pnlTabel.Height - foot + 8);
-            lblStatusTotal.Location = new Point(lblJumlah.Right + 8, lblJumlah.Top);
+            dgvKamar.SetBounds(10, 10, pnlTabel.Width - 20, Math.Max(60, pnlTabel.Height - 10 - foot));
+            lblStatusTotal.AutoSize = true;
+            lblStatusTotal.Location = new Point(14, pnlTabel.Height - foot + 8);
+            lblJumlah.Location = new Point(lblStatusTotal.Right + 6, lblStatusTotal.Top);
 
             ResumeLayout();
         }
-
 
         private void UserControlKamar_Load(object sender, EventArgs e)
         {
@@ -215,7 +212,16 @@ namespace KosMate_v2
             if (lblKamar != null) lblKamar.Text = total.ToString();
             if (lblTerisi != null) lblTerisi.Text = terisi.ToString();
             if (lblKosong != null) lblKosong.Text = kosong.ToString();
-            if (lblJumlah != null) lblJumlah.Text = jumlahDitampilkan.ToString();
+
+            if (lblJumlah != null)
+            {
+                lblJumlah.Text = jumlahDitampilkan.ToString();
+                if (lblStatusTotal != null)
+                {
+                    lblStatusTotal.AutoSize = true;
+                    lblJumlah.Location = new Point(lblStatusTotal.Right + 6, lblStatusTotal.Top);
+                }
+            }
         }
 
         private void txtCariKamar_TextChanged(object sender, EventArgs e)
@@ -311,7 +317,7 @@ namespace KosMate_v2
                 e.FormattingApplied = true;
             }
 
-            if (colName == "colStatus" && e.Value != null && e.Value != DBNull.Value)
+            if ((colName == "colStatus" || colName == "Status") && e.Value != null && e.Value != DBNull.Value)
             {
                 string status = e.Value.ToString().Trim();
                 if (status.Equals("Kosong", StringComparison.OrdinalIgnoreCase))

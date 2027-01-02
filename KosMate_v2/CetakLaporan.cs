@@ -69,6 +69,10 @@ namespace KosMate_v2
                 doc.EndPrint += SelesaiCetak;
                 doc.PrintPage += CetakHalaman;
 
+                doc.PrinterSettings.PrinterName = "Microsoft Print to PDF";
+                if (!doc.PrinterSettings.IsValid)
+                    doc.PrinterSettings = new PrinterSettings(); // kembali ke printer default
+
                 dlg.Document = doc;
                 dlg.Text = "Pratinjau Laporan Keuangan";
                 dlg.StartPosition = FormStartPosition.CenterScreen;

@@ -71,22 +71,23 @@ namespace KosMate_v2
         }
 
         // Menggambar ikon rumah di panel kiri
+        // Menggambar ikon rumah di panel kiri
         private void pnlKiri_Paint(object sender, PaintEventArgs e)
         {
             e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
-            using (var teal = new System.Drawing.SolidBrush(System.Drawing.Color.Teal))
+            using (var biru = new System.Drawing.SolidBrush(System.Drawing.Color.FromArgb(14, 165, 233)))
             {
-                e.Graphics.FillEllipse(teal, 56, 188, 103, 103);
+                e.Graphics.FillEllipse(biru, 56, 188, 103, 103);
             }
             e.Graphics.FillPolygon(System.Drawing.Brushes.White, new[]
             {
-                new System.Drawing.Point(108, 218), new System.Drawing.Point(84, 238),
-                new System.Drawing.Point(91, 238), new System.Drawing.Point(91, 261),
-                new System.Drawing.Point(103, 261), new System.Drawing.Point(103, 247),
-                new System.Drawing.Point(113, 247), new System.Drawing.Point(113, 261),
-                new System.Drawing.Point(125, 261), new System.Drawing.Point(125, 238),
-                new System.Drawing.Point(132, 238)
-            });
+        new System.Drawing.Point(108, 218), new System.Drawing.Point(84, 238),
+        new System.Drawing.Point(91, 238), new System.Drawing.Point(91, 261),
+        new System.Drawing.Point(103, 261), new System.Drawing.Point(103, 247),
+        new System.Drawing.Point(113, 247), new System.Drawing.Point(113, 261),
+        new System.Drawing.Point(125, 261), new System.Drawing.Point(125, 238),
+        new System.Drawing.Point(132, 238)
+    });
         }
 
         private void chkTampil_CheckedChanged(object sender, EventArgs e)
@@ -104,6 +105,11 @@ namespace KosMate_v2
         {
             MessageBox.Show(this, pesan, "Buat Akun", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             fokus.Focus();
+        }
+
+        private void txtNama_TextChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }

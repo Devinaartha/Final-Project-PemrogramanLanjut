@@ -165,6 +165,9 @@
     <Compile Include="UserControlTagihan.Designer.cs">
       <DependentUpon>UserControlTagihan.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="BuatAkun.resx">
+      <DependentUpon>BuatAkun.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Dashboard.resx">
       <DependentUpon>Dashboard.cs</DependentUpon>
     </EmbeddedResource>

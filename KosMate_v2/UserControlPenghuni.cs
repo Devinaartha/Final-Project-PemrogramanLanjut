@@ -14,7 +14,8 @@ namespace KosMate_v2
 {
     public partial class UserControlPenghuni : UserControl
     {
-        private Guna2Panel pnlToolbar, pnlTabel;
+        private Guna2Panel pnlTabel;
+
         public UserControlPenghuni()
         {
             InitializeComponent();
@@ -22,24 +23,6 @@ namespace KosMate_v2
 
             this.Load += (s, e) => LayoutPenghuni();
             this.SizeChanged += (s, e) => LayoutPenghuni();
-
-            // warna badge status
-            dgvPenghuni.CellFormatting += (s, e) =>
-            {
-                if (e.RowIndex < 0 || dgvPenghuni.Columns[e.ColumnIndex] != colStatus) return;
-
-                string v = e.Value?.ToString();
-                if (v == "Aktif")
-                {
-                    e.CellStyle.BackColor = Color.FromArgb(220, 252, 231);
-                    e.CellStyle.ForeColor = Color.FromArgb(22, 101, 52);
-                }
-                else if (v == "Keluar")
-                {
-                    e.CellStyle.BackColor = Color.FromArgb(254, 226, 226);
-                    e.CellStyle.ForeColor = Color.FromArgb(153, 27, 27);
-                }
-            };
 
             if (txtCari != null)
             {
@@ -53,12 +36,13 @@ namespace KosMate_v2
                 cmbListStatus.SelectedIndexChanged += cmbListStatus_SelectedIndexChanged;
             }
 
-            if (btnHapus != null) // Sesuaikan jika nama tombol di Designer berbeda
+            if (btnHapus != null)
             {
                 btnHapus.Click -= btnHapusPenghuni_Click;
                 btnHapus.Click += btnHapusPenghuni_Click;
             }
         }
+
         private Guna2Panel MakeCard() => new Guna2Panel
         {
             FillColor = Color.White,
@@ -67,14 +51,12 @@ namespace KosMate_v2
             BorderRadius = 12,
             Anchor = AnchorStyles.Top | AnchorStyles.Left
         };
+
         private void BuildContainers()
         {
-            pnlToolbar = MakeCard();
             pnlTabel = MakeCard();
-            this.Controls.Add(pnlToolbar);
             this.Controls.Add(pnlTabel);
 
-            pnlToolbar.Controls.AddRange(new Control[] { txtCari, cmbListStatus, btnTambah, btnUbah, btnHapus });
             pnlTabel.Controls.AddRange(new Control[] { dgvPenghuni, lblJumlah, lblStatusTotal });
 
             foreach (Control c in new Control[] { txtCari, cmbListStatus, btnTambah, btnUbah, btnHapus,
@@ -86,12 +68,14 @@ namespace KosMate_v2
             dgvPenghuni.CellBorderStyle = DataGridViewCellBorderStyle.Single;
             dgvPenghuni.GridColor = Color.FromArgb(226, 232, 240);
         }
+
         private void LayoutPenghuni()
         {
-            if (pnlToolbar == null || ClientSize.Width < 300 || ClientSize.Height < 300) return;
+            if (pnlTabel == null || ClientSize.Width < 300 || ClientSize.Height < 300) return;
             SuspendLayout();
 
-            const int padX = 20, gap = 14, cardH = 90, top1 = 100, toolH = 56, foot = 36;
+            const int padX = 20, gap = 14, cardH = 90, top1 = 100, foot = 36;
+            const int gapRow = 10, gapBtn = 8, cmbW = 180;
             int w = ClientSize.Width - padX * 2;
 
             // ===== 3 kartu sama lebar =====
@@ -100,31 +84,104 @@ namespace KosMate_v2
             pnlPenghuniAktif.SetBounds(padX + cw + gap, top1, cw, cardH);
             pnlPenghuniKeluar.SetBounds(padX + (cw + gap) * 2, top1, w - (cw + gap) * 2, cardH);
 
-            // ===== Toolbar =====
+            // ===== Toolbar 2 baris (tanpa kotak putih) =====
+            int row1H = Math.Max(txtCari.Height, cmbListStatus.Height);
+            int row2H = Math.Max(btnTambah.Height, Math.Max(btnUbah.Height, btnHapus.Height));
+            int toolH = row1H + gapRow + row2H;
+
             int topTool = top1 + cardH + gap;
-            pnlToolbar.SetBounds(padX, topTool, w, toolH);
 
-            txtCari.SetBounds(12, (toolH - txtCari.Height) / 2, 360, txtCari.Height);
-            cmbListStatus.SetBounds(txtCari.Right + 10, (toolH - cmbListStatus.Height) / 2, 180, cmbListStatus.Height);
+            // Baris 1: kolom cari (fleksibel) + dropdown status di kanan
+            int cariW = Math.Max(200, w - cmbW - 10);
+            txtCari.SetBounds(padX, topTool + (row1H - txtCari.Height) / 2, cariW, txtCari.Height);
+            cmbListStatus.SetBounds(txtCari.Right + 10, topTool + (row1H - cmbListStatus.Height) / 2, cmbW, cmbListStatus.Height);
 
-            int x = pnlToolbar.Width - 12;
-            foreach (var b in new[] { btnHapus, btnUbah, btnTambah })
+            // Baris 2: tombol Tambah, Ubah, Hapus di bawah kolom cari (rata kiri)
+            int row2Y = topTool + row1H + gapRow;
+            int btnX = padX;
+            foreach (var b in new[] { btnTambah, btnUbah, btnHapus })
             {
-                x -= b.Width;
-                b.Location = new Point(x, (toolH - b.Height) / 2);
-                x -= 8;
+                b.Location = new Point(btnX, row2Y + (row2H - b.Height) / 2);
+                btnX = b.Right + gapBtn;
             }
 
             // ===== Kartu tabel =====
             int topTabel = topTool + toolH + gap;
-            pnlTabel.SetBounds(padX, topTabel, w, ClientSize.Height - topTabel - padX);
+            int tabelH = Math.Max(120, ClientSize.Height - topTabel - padX);
+            pnlTabel.SetBounds(padX, topTabel, w, tabelH);
 
-            dgvPenghuni.SetBounds(10, 10, pnlTabel.Width - 20, pnlTabel.Height - 10 - foot);
-            lblJumlah.Location = new Point(14, pnlTabel.Height - foot + 8);
-            lblStatusTotal.Location = new Point(lblJumlah.Right + 8, lblJumlah.Top);
+            dgvPenghuni.SetBounds(10, 10, pnlTabel.Width - 20, Math.Max(60, pnlTabel.Height - 10 - foot));
+            lblStatusTotal.Location = new Point(14, pnlTabel.Height - foot + 8);
+            lblJumlah.Location = new Point(lblStatusTotal.Right + 8, lblStatusTotal.Top);
 
             ResumeLayout();
         }
+
+        private void AturKolomTabel()
+        {
+            if (dgvPenghuni == null || dgvPenghuni.Columns.Count == 0) return;
+
+            if (dgvPenghuni.Columns["id_penghuni"] != null)
+                dgvPenghuni.Columns["id_penghuni"].Visible = false;
+
+            // NIK dibuat AllCells supaya 16 digit tidak terpotong jadi "..."
+            if (dgvPenghuni.Columns["NIK"] != null)
+            {
+                var col = dgvPenghuni.Columns["NIK"];
+                col.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+                col.MinimumWidth = 150;
+                col.DefaultCellStyle.WrapMode = DataGridViewTriState.False;
+            }
+
+            if (dgvPenghuni.Columns["Nama Penghuni"] != null)
+            {
+                var col = dgvPenghuni.Columns["Nama Penghuni"];
+                col.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+                col.FillWeight = 28;
+                col.MinimumWidth = 130;
+            }
+
+            if (dgvPenghuni.Columns["No. HP"] != null)
+            {
+                var col = dgvPenghuni.Columns["No. HP"];
+                col.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+                col.FillWeight = 22;
+                col.MinimumWidth = 110;
+            }
+
+            if (dgvPenghuni.Columns["Kamar"] != null)
+            {
+                var col = dgvPenghuni.Columns["Kamar"];
+                col.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+                col.FillWeight = 11;
+                col.MinimumWidth = 60;
+            }
+
+            if (dgvPenghuni.Columns["Tgl Masuk"] != null)
+            {
+                var col = dgvPenghuni.Columns["Tgl Masuk"];
+                col.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+                col.FillWeight = 17;
+                col.MinimumWidth = 88;
+            }
+
+            if (dgvPenghuni.Columns["Tgl Keluar"] != null)
+            {
+                var col = dgvPenghuni.Columns["Tgl Keluar"];
+                col.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+                col.FillWeight = 17;
+                col.MinimumWidth = 88;
+            }
+
+            if (dgvPenghuni.Columns["Status"] != null)
+            {
+                var col = dgvPenghuni.Columns["Status"];
+                col.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+                col.FillWeight = 13;
+                col.MinimumWidth = 68;
+            }
+        }
+
         private void UserControlPenghuni_Load(object sender, EventArgs e)
         {
             if (Koneksi.ModeDesain) return;
@@ -195,14 +252,16 @@ namespace KosMate_v2
                 if (dgvPenghuni != null)
                 {
                     dgvPenghuni.Columns.Clear();
-
                     dgvPenghuni.DataSource = dt;
-
-                    if (dgvPenghuni.Columns["id_penghuni"] != null)
-                        dgvPenghuni.Columns["id_penghuni"].Visible = false;
+                    AturKolomTabel();
                 }
+
                 if (lblJumlah != null)
+                {
                     lblJumlah.Text = dt.Rows.Count.ToString();
+                    if (lblStatusTotal != null)
+                        lblJumlah.Location = new Point(lblStatusTotal.Right + 8, lblStatusTotal.Top);
+                }
             }
             catch (SQLiteException ex)
             {

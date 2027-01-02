@@ -16,17 +16,35 @@ namespace KosMate_v2
     {
         private static readonly CultureInfo Indonesia = new CultureInfo("id-ID");
         private int barisCetak;
+        private bool _siap;
 
         public UserControlLaporanKeuangan()
         {
             InitializeComponent();
+            this.VisibleChanged += (s, e) => { if (_siap && Visible && !Koneksi.ModeDesain) TampilkanLaporan(); };
+            dtpDari.ValueChanged += (s, e) => AturFormatBulan(dtpDari);
+            dtpSampai.ValueChanged += (s, e) => AturFormatBulan(dtpSampai);
         }
 
         private void UserControlLaporan_Load(object sender, EventArgs e)
         {
+            if (Koneksi.ModeDesain) return;
             dtpDari.Value = DateTime.Today.AddMonths(-5);
             dtpSampai.Value = DateTime.Today;
+            AturFormatBulan(dtpDari);
+            AturFormatBulan(dtpSampai);
+            _siap = true;
             TampilkanLaporan();
+        }
+
+        private static void AturFormatBulan(Guna.UI2.WinForms.Guna2DateTimePicker dtp)
+        {
+            if (dtp == null) return;
+            string namaBulan = Indonesia.TextInfo.ToTitleCase(dtp.Value.ToString("MMMM", Indonesia));
+            string fmt = $"'{namaBulan}' yyyy";
+            if (dtp.Format != DateTimePickerFormat.Custom) dtp.Format = DateTimePickerFormat.Custom;
+            if (dtp.CustomFormat != fmt) dtp.CustomFormat = fmt;
+            dtp.Invalidate();
         }
 
         private void btnTampilkan_Click(object sender, EventArgs e)
@@ -34,7 +52,17 @@ namespace KosMate_v2
             TampilkanLaporan();
         }
 
-        // CONTOH DATA, belum dari database. Ganti isi method ini dengan query.
+        private static bool ParseBulan(object val, out DateTime bulan)
+        {
+            string s = Convert.ToString(val)?.Trim() ?? "";
+            string[] fmt = { "yyyy-MM", "yyyy-M", "MMMM yyyy", "MMM yyyy", "yyyy-MM-dd", "dd/MM/yyyy" };
+            bool ok = DateTime.TryParseExact(s, fmt, Indonesia, DateTimeStyles.AllowWhiteSpaces, out var d)
+                   || DateTime.TryParseExact(s, fmt, CultureInfo.InvariantCulture, DateTimeStyles.AllowWhiteSpaces, out d)
+                   || DateTime.TryParse(s, Indonesia, DateTimeStyles.AllowWhiteSpaces, out d);
+            bulan = ok ? new DateTime(d.Year, d.Month, 1) : DateTime.MinValue;
+            return ok;
+        }
+
         // Kolom yang dikembalikan: bulan (DateTime), tagihan (decimal), dibayar (decimal)
         private DataTable AmbilData(DateTime dari, DateTime sampai)
         {
@@ -42,18 +70,28 @@ namespace KosMate_v2
             tabel.Columns.Add("bulan", typeof(DateTime));
             tabel.Columns.Add("tagihan", typeof(decimal));
             tabel.Columns.Add("dibayar", typeof(decimal));
+            if (Koneksi.ModeDesain) return tabel;
 
-            decimal[,] contoh =
+            DataTable dt = Koneksi.Tabel(@"
+                SELECT t.bulan_tagihan,
+                       IFNULL(t.jumlah_tagihan, 0) AS tagihan,
+                       IFNULL((SELECT SUM(b.nominal_bayar) FROM tb_pembayaran b WHERE b.id_tagihan = t.id_tagihan), 0) AS dibayar
+                FROM tb_tagihan t;");
+
+            var rekap = new SortedDictionary<DateTime, decimal[]>();
+            foreach (DataRow r in dt.Rows)
             {
-                { 7, 850000, 850000 }, { 8, 850000, 850000 }, { 9, 850000, 850000 },
-                { 10, 1250000, 1250000 }, { 11, 850000, 850000 }, { 12, 2950000, 1250000 }
-            };
-            for (int i = 0; i < contoh.GetLength(0); i++)
-            {
-                var bulan = new DateTime(2026, (int)contoh[i, 0], 1);
-                if (bulan >= dari && bulan <= sampai)
-                    tabel.Rows.Add(bulan, contoh[i, 1], contoh[i, 2]);
+                if (!ParseBulan(r["bulan_tagihan"], out DateTime bulan) || bulan < dari || bulan > sampai)
+                    continue;
+
+                if (!rekap.ContainsKey(bulan)) rekap[bulan] = new decimal[2];
+                rekap[bulan][0] += Convert.ToDecimal(r["tagihan"]);
+                rekap[bulan][1] += Convert.ToDecimal(r["dibayar"]);
             }
+
+            foreach (var item in rekap)
+                tabel.Rows.Add(item.Key, item.Value[0], item.Value[1]);
+
             return tabel;
         }
 

@@ -18,7 +18,7 @@
         private void InitializeComponent()
         {
             this.pnlKiri = new System.Windows.Forms.Panel();
-            this.lblIkon = new System.Windows.Forms.Label();
+            this.picLogo = new FontAwesome.Sharp.IconPictureBox();
             this.lblBrand = new System.Windows.Forms.Label();
             this.lblJudul = new System.Windows.Forms.Label();
             this.lblDeskripsi = new System.Windows.Forms.Label();
@@ -35,13 +35,14 @@
             this.btnKeluar = new Guna.UI2.WinForms.Guna2Button();
             this.lnkBuatAkun = new System.Windows.Forms.LinkLabel();
             this.pnlKiri.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picLogo)).BeginInit();
             this.pnlKartu.SuspendLayout();
             this.SuspendLayout();
             // 
             // pnlKiri
             // 
             this.pnlKiri.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(74)))), ((int)(((byte)(110)))));
-            this.pnlKiri.Controls.Add(this.lblIkon);
+            this.pnlKiri.Controls.Add(this.picLogo);
             this.pnlKiri.Controls.Add(this.lblBrand);
             this.pnlKiri.Controls.Add(this.lblJudul);
             this.pnlKiri.Controls.Add(this.lblDeskripsi);
@@ -53,16 +54,18 @@
             this.pnlKiri.TabIndex = 1;
             this.pnlKiri.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlKiri_Paint);
             // 
-            // lblIkon
+            // picLogo
             // 
-            this.lblIkon.Font = new System.Drawing.Font("Segoe UI Symbol", 21.75F);
-            this.lblIkon.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(186)))), ((int)(((byte)(230)))), ((int)(((byte)(253)))));
-            this.lblIkon.Location = new System.Drawing.Point(46, 42);
-            this.lblIkon.Name = "lblIkon";
-            this.lblIkon.Size = new System.Drawing.Size(44, 40);
-            this.lblIkon.TabIndex = 0;
-            this.lblIkon.Text = "≋";
-            this.lblIkon.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.picLogo.BackColor = System.Drawing.Color.Transparent;
+            this.picLogo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(186)))), ((int)(((byte)(230)))), ((int)(((byte)(253)))));
+            this.picLogo.IconChar = FontAwesome.Sharp.IconChar.Water;
+            this.picLogo.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(186)))), ((int)(((byte)(230)))), ((int)(((byte)(253)))));
+            this.picLogo.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.picLogo.Location = new System.Drawing.Point(56, 48);
+            this.picLogo.Name = "picLogo";
+            this.picLogo.Size = new System.Drawing.Size(32, 32);
+            this.picLogo.TabIndex = 5;
+            this.picLogo.TabStop = false;
             // 
             // lblBrand
             // 
@@ -77,11 +80,12 @@
             // 
             // lblJudul
             // 
-            this.lblJudul.Font = new System.Drawing.Font("Segoe UI", 21.75F, System.Drawing.FontStyle.Bold);
+            this.lblJudul.AutoSize = true;
+            this.lblJudul.Font = new System.Drawing.Font("Segoe UI", 19.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblJudul.ForeColor = System.Drawing.Color.White;
             this.lblJudul.Location = new System.Drawing.Point(50, 312);
             this.lblJudul.Name = "lblJudul";
-            this.lblJudul.Size = new System.Drawing.Size(400, 46);
+            this.lblJudul.Size = new System.Drawing.Size(398, 46);
             this.lblJudul.TabIndex = 2;
             this.lblJudul.Text = "Sistem Pengelolaan Kos";
             // 
@@ -306,6 +310,8 @@
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Login";
             this.pnlKiri.ResumeLayout(false);
+            this.pnlKiri.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picLogo)).EndInit();
             this.pnlKartu.ResumeLayout(false);
             this.pnlKartu.PerformLayout();
             this.ResumeLayout(false);
@@ -315,7 +321,6 @@
         #endregion
 
         private System.Windows.Forms.Panel pnlKiri;
-        private System.Windows.Forms.Label lblIkon;
         private System.Windows.Forms.Label lblBrand;
         private System.Windows.Forms.Label lblJudul;
         private System.Windows.Forms.Label lblDeskripsi;
@@ -331,5 +336,6 @@
         private Guna.UI2.WinForms.Guna2Button btnMasuk;
         private Guna.UI2.WinForms.Guna2Button btnKeluar;
         private System.Windows.Forms.LinkLabel lnkBuatAkun;
+        private FontAwesome.Sharp.IconPictureBox picLogo;
     }
 }
